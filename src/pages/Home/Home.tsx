@@ -57,7 +57,16 @@ const Home: React.FC = () => {
   const homeHiddenNames = new Set(
     allCategories.filter((c) => c.homeHidden).map((c) => c.name),
   );
-  const banners = BANNERS.filter((b) => !homeHiddenNames.has(b.category));
+  // ست بلاطات متساوية بنسبة الصور (3:2) فلا تُكبَّر فوق دقتها الأصلية.
+  // البلاطات الثابتة أولاً، ثم تكمّلها أقسام لها صورة حتى ست.
+  const fixed = BANNERS.filter((b) => !homeHiddenNames.has(b.category));
+  const used = new Set(fixed.map((b) => b.category));
+  const banners = [
+    ...fixed,
+    ...categories
+      .filter((c) => c.image && !used.has(c.name))
+      .map((c) => ({ title: c.name, sub: "تسوّق الآن", category: c.name, image: c.image! })),
+  ].slice(0, 6);
   const reduce = useReducedMotion();
 
   const rise = (i = 0) => ({
@@ -80,10 +89,11 @@ const Home: React.FC = () => {
     return c ? products.filter((p) => p.category === c.id) : [];
   };
 
-  const featured = [
-    ...products.filter((p) => p.featured),
-    ...products.filter((p) => !p.featured),
-  ].slice(0, 12);
+  // الرئيسية خفيفة: ست مميزة كحد أقصى، والباقي في صفحة المميزة.
+  // بلا منتجات مميزة بعد، نعرض أحدث ست حتى لا يفرغ القسم.
+  const featuredAll = products.filter((p) => p.featured);
+  const featured = (featuredAll.length ? featuredAll : products).slice(0, 6);
+  const featuredLink = featuredAll.length ? "/products?featured=true" : "/products";
 
   return (
     <div className="home">
@@ -93,9 +103,11 @@ const Home: React.FC = () => {
       <section className="section-tight">
         <div className="container banner-grid">
           {banners.map((b, i) => (
-            <motion.div key={b.title} className={`banner b${i + 1}`} {...rise(i)}>
+            <motion.div key={b.title} className="banner" {...rise(i)}>
               <Link to={linkFor(b.category)} className="banner-link">
-                <img src={b.image} alt={b.title} loading="lazy" />
+                <span className="banner-media">
+                  <img src={b.image} alt={b.title} loading="lazy" />
+                </span>
                 <span className="banner-text">
                   <span className="banner-title">{b.title}</span>
                   <span className="banner-sub">{b.sub}</span>
@@ -141,12 +153,12 @@ const Home: React.FC = () => {
         <div className="container">
           <motion.header className="sec-head" {...rise()}>
             <h2 className="display">منتجات مميزة</h2>
-            <Link to="/products" className="section-link">
+            <Link to={featuredLink} className="section-link">
               عرض الكل
             </Link>
           </motion.header>
           {featured.length > 0 ? (
-            <div className="grid grid-4">
+            <div className="grid grid-3">
               {featured.map((p, i) => (
                 <motion.div key={p.id} {...rise(i)}>
                   <ProductCard product={p} />
@@ -163,7 +175,7 @@ const Home: React.FC = () => {
 
       {/* ٥. صف لكل غرفة */}
       {ROWS.map((name) => {
-        const items = inCategory(name).slice(0, 8);
+        const items = inCategory(name).slice(0, 3);
         if (!items.length) return null;
         return (
           <section className="section" key={name}>
@@ -174,7 +186,7 @@ const Home: React.FC = () => {
                   عرض الكل
                 </Link>
               </motion.header>
-              <div className="grid grid-4">
+              <div className="grid grid-3">
                 {items.map((p, i) => (
                   <motion.div key={p.id} {...rise(i)}>
                     <ProductCard product={p} />

@@ -429,7 +429,7 @@
 
 /* ============ HomeCare: شريط الشحن، البلاطات، المزايا ============ */
 
-/* فسيفساء البلاطات: نفس ترتيب المتجر المرجع — صفّان، ثلاثة أعمدة. */
+/* البلاطات: ست متساوية، صفّان × ثلاثة أعمدة (أربع 2×2 على الجوال). */
 .banner-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -437,35 +437,34 @@
 }
 
 .banner {
-  min-height: 0;
+  min-width: 0;
 }
 
-.banner.b3 {
-  grid-row: span 2;
-}
-
+/* العنوان والوصف تحت الصورة لا فوقها: الصورة نظيفة والنص مقروء */
 .banner-link {
+  display: grid;
+  gap: 10px;
+  color: var(--ink);
+}
+
+/* نسبة الصورة الأصلية 3:2: لا قصّ ولا تكبير يضيّع الدقة */
+.banner-media {
   position: relative;
   display: block;
-  height: 100%;
-  min-height: 190px;
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--ivory);
 }
 
-.banner-link img {
+.banner-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 190px;
   object-fit: cover;
   display: block;
   transition: transform 0.5s var(--ease);
-}
-
-.banner.b3 .banner-link,
-.banner.b3 .banner-link img {
-  min-height: 396px;
 }
 
 .banner-link:hover img {
@@ -473,38 +472,42 @@
 }
 
 .banner-text {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 48px 18px 16px;
   display: grid;
   gap: 2px;
-  color: var(--on-dark);
-  /* scrim: captions sit on light photos */
-  background: linear-gradient(to top, rgba(7, 27, 43, 0.9), rgba(7, 27, 43, 0));
+  padding-inline: 2px;
 }
 
 .banner-title {
   font-weight: 800;
   font-size: 1.05rem;
+  transition: color 200ms var(--ease);
+}
+
+.banner-link:hover .banner-title {
+  color: var(--caramel);
 }
 
 .banner-sub {
   font-size: 0.85rem;
-  opacity: 0.92;
+  color: var(--ink-soft);
 }
 
 @media (max-width: 680px) {
+  /* أربع بلاطات فقط على الجوال: 2×2 */
   .banner-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
   }
 
-  .banner.b3 {
-    grid-row: auto;
+  .banner:nth-child(n + 5) {
+    display: none;
   }
 
-  .banner.b3 .banner-link,
-  .banner.b3 .banner-link img {
-    min-height: 190px;
+  .banner-title {
+    font-size: 0.95rem;
+  }
+
+  .banner-sub {
+    font-size: 0.78rem;
   }
 }

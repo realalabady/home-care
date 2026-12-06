@@ -975,6 +975,7 @@
   align-items: center;
   gap: 10px;
   height: 44px;
+  overflow: hidden;
   padding: 4px 6px 4px 12px;
   border: 1px solid var(--d-border);
   border-radius: 999px;
@@ -992,8 +993,32 @@
   font-size: 13px;
 }
 
+/* الاسم والدور يجلسان داخل الحبة مهما كان الخط أو طول الاسم:
+   ارتفاع السطر ثابت، بلا التفاف، والاسم الطويل يُختصر بـ … */
 .dashboard-layout .user-menu .user-info {
-  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.dashboard-layout .user-menu :is(.user-name, .user-role) {
+  display: block;
+  max-width: 140px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-layout .user-menu .user-name {
+  font-size: 13px;
+}
+
+.dashboard-layout .user-menu .user-role {
+  font-size: 11px;
 }
 
 /* ---------- Dashboard home surfaces ---------- */
