@@ -5,16 +5,17 @@ import { useStore } from "../../store/useStore";
 import "./Header.css";
 
 const NAV = [
-  { to: "/products", label: "الأقمشة" },
-  { to: "/products?search=صوف", label: "الصوف" },
-  { to: "/products?search=قطن", label: "القطن" },
-  { to: "/products?featured=true", label: "المختارة" },
-  { to: "/about", label: "عن شاهه" },
+  { to: "/products", label: "كل المنتجات" },
+  { to: "/products?search=سرير", label: "غرف النوم" },
+  { to: "/products?search=طاولة", label: "الطاولات" },
+  { to: "/products?search=كونسول", label: "المداخل" },
+  { to: "/products?featured=true", label: "التخفيضات" },
+  { to: "/about", label: "عن HomeCare" },
 ];
 
 /**
  * شريط واحد فقط. كان ثلاثة (إعلان علوي + صف بحث + صف تنقل) وهو ثقل
- * بلا مقابل: الزائر يريد القماش، لا ثلاثة صفوف قبله.
+ * بلا مقابل: الزائر يريد المنتج، لا ثلاثة صفوف قبله.
  * البحث صار طبقة تُفتح عند الطلب، لا حقلاً دائماً.
  */
 const Header: React.FC = () => {
@@ -27,7 +28,7 @@ const Header: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const cartCount = cart.reduce((n, item) => n + item.quantity, 0);
-  const storeName = storeInfo.storeName || "شاهه";
+  const storeName = storeInfo.storeName || "HomeCare";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -111,8 +112,8 @@ const Header: React.FC = () => {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="اكتب اسم القماش أو الوزن أو الوقفة"
-                  aria-label="ابحث في الأقمشة"
+                  placeholder="اكتب اسم المنتج: سرير، طاولة، كونسول"
+                  aria-label="ابحث في المنتجات"
                 />
                 <button type="submit" className="btn btn-primary">
                   ابحث

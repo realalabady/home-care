@@ -23,6 +23,7 @@ import {
 } from "../../services/firestore";
 import type { FirestoreOrder } from "../../services/firestore";
 import "./Orders.css";
+import Pagination from "../../components/Pagination/Pagination";
 
 type Order = FirestoreOrder;
 
@@ -30,23 +31,23 @@ const statusConfig = {
   pending: {
     label: "قيد الانتظار",
     icon: Clock,
-    color: "#f59e0b",
-    bg: "#fef3c7",
+    color: "#071B2B",
+    bg: "#D6E9EB",
   },
   processing: {
     label: "قيد التجهيز",
     icon: Package,
-    color: "#3b82f6",
-    bg: "#dbeafe",
+    color: "#071B2B",
+    bg: "#D6E9EB",
   },
-  shipped: { label: "تم الشحن", icon: Truck, color: "#8b5cf6", bg: "#ede9fe" },
+  shipped: { label: "تم الشحن", icon: Truck, color: "#071B2B", bg: "#B9E4E8" },
   delivered: {
     label: "تم التسليم",
     icon: CheckCircle,
-    color: "#22c55e",
-    bg: "#dcfce7",
+    color: "#071B2B",
+    bg: "#D6E9EB",
   },
-  cancelled: { label: "ملغي", icon: XCircle, color: "#ef4444", bg: "#fee2e2" },
+  cancelled: { label: "ملغي", icon: XCircle, color: "#071B2B", bg: "#B9E4E8" },
 };
 
 const Orders: React.FC = () => {
@@ -77,19 +78,18 @@ const Orders: React.FC = () => {
     return matchesSearch && matchesStatus;
   });
 
-  const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
   const paginatedOrders = filteredOrders.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage,
   );
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("ar-SA").format(price);
+    return new Intl.NumberFormat("ar-SA-u-nu-latn").format(price);
   };
 
   const formatDate = (date: Date | string) => {
     const d = date instanceof Date ? date : new Date(date);
-    return d.toLocaleDateString("ar-SA", {
+    return d.toLocaleDateString("ar-SA-u-nu-latn", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -140,7 +140,7 @@ const Orders: React.FC = () => {
     });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `طلبات_${new Date().toLocaleDateString("ar-SA")}.csv`;
+    link.download = `طلبات_${new Date().toLocaleDateString("ar-SA-u-nu-latn")}.csv`;
     link.click();
   };
 
@@ -278,7 +278,7 @@ const Orders: React.FC = () => {
                             <span
                               style={{
                                 padding: "2px 6px",
-                                background: "#f59e0b",
+                                background: "#B9E4E8",
                                 color: "white",
                                 borderRadius: "4px",
                                 fontSize: "10px",
@@ -332,8 +332,8 @@ const Orders: React.FC = () => {
                             <span
                               className="status-badge"
                               style={{
-                                background: "#dcfce7",
-                                color: "#22c55e",
+                                background: "#D6E9EB",
+                                color: "#071B2B",
                               }}
                             >
                               <DollarSign size={14} />
@@ -343,8 +343,8 @@ const Orders: React.FC = () => {
                             <span
                               className="status-badge"
                               style={{
-                                background: "#f1f5f9",
-                                color: "#64748b",
+                                background: "#D6E9EB",
+                                color: "#071B2B",
                               }}
                             >
                               عند الاستلام
@@ -353,8 +353,8 @@ const Orders: React.FC = () => {
                             <span
                               className="status-badge"
                               style={{
-                                background: "#fef3c7",
-                                color: "#f59e0b",
+                                background: "#D6E9EB",
+                                color: "#071B2B",
                               }}
                             >
                               <Clock size={14} />
@@ -416,40 +416,7 @@ const Orders: React.FC = () => {
             </div>
 
             {/* Pagination */}
-            <div className="pagination">
-              <span className="pagination-info">
-                عرض {(currentPage - 1) * itemsPerPage + 1}-
-                {Math.min(currentPage * itemsPerPage, filteredOrders.length)} من{" "}
-                {filteredOrders.length} طلب
-              </span>
-              <div className="pagination-buttons">
-                <button
-                  className="pagination-btn"
-                  disabled={currentPage === 1}
-                  onClick={() => setCurrentPage((p) => p - 1)}
-                >
-                  السابق
-                </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                  (page) => (
-                    <button
-                      key={page}
-                      className={`pagination-btn ${currentPage === page ? "active" : ""}`}
-                      onClick={() => setCurrentPage(page)}
-                    >
-                      {page}
-                    </button>
-                  ),
-                )}
-                <button
-                  className="pagination-btn"
-                  disabled={currentPage === totalPages || totalPages === 0}
-                  onClick={() => setCurrentPage((p) => p + 1)}
-                >
-                  التالي
-                </button>
-              </div>
-            </div>
+            <Pagination page={currentPage} pageSize={itemsPerPage} total={filteredOrders.length} unit="طلب" onChange={setCurrentPage} />
           </>
         )}
       </div>
@@ -536,7 +503,7 @@ const Orders: React.FC = () => {
                           alignItems: "center",
                           gap: "12px",
                           padding: "8px 0",
-                          borderBottom: "1px solid #f1f5f9",
+                          borderBottom: "1px solid #D6E9EB",
                         }}
                       >
                         {item.image && (
@@ -555,7 +522,7 @@ const Orders: React.FC = () => {
                           <div style={{ fontWeight: 600, fontSize: "14px" }}>
                             {item.name}
                           </div>
-                          <div style={{ color: "#64748b", fontSize: "13px" }}>
+                          <div style={{ color: "#071B2B", fontSize: "13px" }}>
                             الكمية: {item.quantity} × {formatPrice(item.price)}{" "}
                             ر.س
                           </div>
@@ -588,7 +555,7 @@ const Orders: React.FC = () => {
                   )}
                   <div className="detail-row">
                     <span>الإجمالي:</span>
-                    <strong style={{ color: "#22c55e", fontSize: "16px" }}>
+                    <strong style={{ color: "#071B2B", fontSize: "16px" }}>
                       {formatPrice(selectedOrder.total)} ر.س
                     </strong>
                   </div>
@@ -604,7 +571,7 @@ const Orders: React.FC = () => {
                   </div>
                   <div className="detail-row">
                     <span>حالة الدفع:</span>
-                    <strong style={{ color: selectedOrder.paymentStatus === "paid" ? "#22c55e" : "#f59e0b" }}>
+                    <strong style={{ color: selectedOrder.paymentStatus === "paid" ? "#071B2B" : "#071B2B" }}>
                       {selectedOrder.paymentStatus === "paid" ? "✅ مدفوع" : selectedOrder.paymentMethod === "cash" ? "عند الاستلام" : "⏳ معلق"}
                     </strong>
                   </div>
@@ -669,7 +636,7 @@ const Orders: React.FC = () => {
               </Link>
               <button
                 className="btn btn-outline"
-                style={{ color: "#ef4444", borderColor: "#ef4444" }}
+                style={{ color: "#071B2B", borderColor: "#071B2B" }}
                 onClick={() => handleDeleteOrder(selectedOrder.id)}
                 disabled={loading}
               >

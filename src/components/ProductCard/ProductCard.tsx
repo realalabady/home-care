@@ -8,7 +8,7 @@ interface ProductCardProps {
   product: Product;
 }
 
-// بطاقة قماش: صورة كبيرة + مواصفة بخط أحادي. بلا أيقونات وبلا تقييمات مُختلقة.
+// بطاقة منتج: صورة كبيرة + مواصفة بخط أحادي. بلا أيقونات وبلا تقييمات مُختلقة.
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addToCart, toggleWishlist, isInWishlist, categories } = useStore();
   const wishlisted = isInWishlist(product.id);

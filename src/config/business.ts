@@ -30,7 +30,7 @@ export const DEFAULT_BUSINESS_INFO: BusinessInfo = {
   addressAr: "المملكة العربية السعودية",
   addressEn: "Kingdom of Saudi Arabia",
   logoUrl: "",
-  invoicePrefix: "SHH",
+  invoicePrefix: "HC",
   invoiceNotes: "",
 };
 

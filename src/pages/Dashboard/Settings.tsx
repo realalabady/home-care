@@ -11,8 +11,10 @@ import {
   Mail,
   FileText,
   Upload,
+  Megaphone,
 } from "lucide-react";
-import { useStore } from "../../store/useStore";
+import { useStore, DEFAULT_ANNOUNCEMENT } from "../../store/useStore";
+import type { Announcement } from "../../store/useStore";
 import {
   getSettings,
   updateSettings,
@@ -34,7 +36,20 @@ import {
   isValidVatNumber,
 } from "../../config/business";
 import type { BusinessInfo } from "../../config/business";
+import AnnouncementBar from "../../components/AnnouncementBar/AnnouncementBar";
 import "./Settings.css";
+
+// ألوان الهوية + محايدات، لاختيار سريع دون منتقي الألوان
+const COLOR_PRESETS = [
+  "#071b2b",
+  "#167d8d",
+  "#b9e4e8",
+  "#ffffff",
+  "#eeeeee",
+  "#c2410c",
+  "#15803d",
+];
+const HEX = /^#[0-9a-f]{6}$/i;
 
 const Settings: React.FC = () => {
   const { user } = useStore();
@@ -42,9 +57,9 @@ const Settings: React.FC = () => {
   const [activeTab, setActiveTab] = useState("store");
 
   const [storeSettings, setStoreSettings] = useState({
-    storeName: "شاهه",
-    storeEmail: "Shahh8xx@gmail.com",
-    storePhone: "0555954561",
+    storeName: "HomeCare",
+    storeEmail: "shahh8xx@gmail.com",
+    storePhone: "0506730176",
     storeAddress: "المملكة العربية السعودية",
     currency: "SAR",
     language: "ar",
@@ -56,6 +71,9 @@ const Settings: React.FC = () => {
     DEFAULT_BUSINESS_INFO,
   );
   const [logoUploading, setLogoUploading] = useState(false);
+
+  const [announcement, setAnnouncementForm] =
+    useState<Announcement>(DEFAULT_ANNOUNCEMENT);
 
   const [shippingSettings, setShippingSettings] = useState({
     freeShippingThreshold: 200,
@@ -128,6 +146,11 @@ const Settings: React.FC = () => {
               ...DEFAULT_BUSINESS_INFO,
               ...settings.business,
             });
+          if (settings.announcement)
+            setAnnouncementForm({
+              ...DEFAULT_ANNOUNCEMENT,
+              ...settings.announcement,
+            });
         }
         // Email SMTP settings live in a separate admin-only doc.
         const email = await getEmailSettings();
@@ -149,6 +172,10 @@ const Settings: React.FC = () => {
       );
       return;
     }
+    if (!HEX.test(announcement.bg) || !HEX.test(announcement.color)) {
+      alert("ألوان شريط الإعلان يجب أن تكون بصيغة #RRGGBB، مثل #071B2B.");
+      return;
+    }
 
     setLoading(true);
     try {
@@ -158,6 +185,7 @@ const Settings: React.FC = () => {
         notifications: notificationSettings,
         payment: { methods: paymentMethods },
         business: { ...businessSettings, vatNumber: vat },
+        announcement,
       };
       await updateSettings(settingsData);
       alert("تم حفظ الإعدادات بنجاح");
@@ -315,11 +343,12 @@ const Settings: React.FC = () => {
   };
 
   const lastLogin = auth.currentUser?.metadata?.lastSignInTime
-    ? new Date(auth.currentUser.metadata.lastSignInTime).toLocaleString("ar-SA")
+    ? new Date(auth.currentUser.metadata.lastSignInTime).toLocaleString("ar-SA-u-nu-latn")
     : "غير متوفر";
 
   const tabs = [
     { id: "store", label: "المتجر", icon: Store },
+    { id: "announcement", label: "شريط الإعلان", icon: Megaphone },
     { id: "business", label: "الفاتورة والهوية النظامية", icon: FileText },
     { id: "shipping", label: "الشحن", icon: Truck },
     { id: "notifications", label: "الإشعارات", icon: Bell },
@@ -466,7 +495,118 @@ const Settings: React.FC = () => {
             </div>
           )}
 
-          {/* Shipping Settings */}
+          {/* شريط الإعلان المتحرك أعلى المتجر */}
+          {activeTab === "announcement" && (
+            <div className="settings-card">
+              <div className="card-header">
+                <Megaphone size={22} />
+                <h2>شريط الإعلان</h2>
+              </div>
+              <div className="settings-form">
+                <div className="form-group checkbox-group">
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={announcement.enabled}
+                      onChange={(e) =>
+                        setAnnouncementForm({
+                          ...announcement,
+                          enabled: e.target.checked,
+                        })
+                      }
+                    />
+                    <span>إظهار الشريط أعلى المتجر</span>
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="ann-text">نص الإعلان</label>
+                  <textarea
+                    id="ann-text"
+                    rows={2}
+                    maxLength={200}
+                    value={announcement.text}
+                    onChange={(e) =>
+                      setAnnouncementForm({
+                        ...announcement,
+                        text: e.target.value,
+                      })
+                    }
+                  />
+                  <span className="char-count" dir="ltr">
+                    {announcement.text.length} / 200
+                  </span>
+                </div>
+                <div className="form-row">
+                  {(
+                    [
+                      ["bg", "لون الخلفية"],
+                      ["color", "لون النص"],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <div className="form-group" key={key}>
+                      <label htmlFor={`ann-${key}`}>{label}</label>
+                      <div className="color-field">
+                        <input
+                          type="color"
+                          aria-label={label}
+                          value={
+                            HEX.test(announcement[key])
+                              ? announcement[key]
+                              : "#000000"
+                          }
+                          onChange={(e) =>
+                            setAnnouncementForm({
+                              ...announcement,
+                              [key]: e.target.value,
+                            })
+                          }
+                        />
+                        <input
+                          id={`ann-${key}`}
+                          type="text"
+                          dir="ltr"
+                          maxLength={7}
+                          value={announcement[key]}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            // نقبل الكتابة الجزئية، ونحفظ فقط ما يطابق #RRGGBB عند الحفظ
+                            setAnnouncementForm({ ...announcement, [key]: v });
+                          }}
+                        />
+                      </div>
+                      <div className="color-presets">
+                        {COLOR_PRESETS.map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            className="color-preset"
+                            style={{ background: c }}
+                            aria-label={c}
+                            aria-pressed={
+                              announcement[key].toLowerCase() === c
+                            }
+                            onClick={() =>
+                              setAnnouncementForm({
+                                ...announcement,
+                                [key]: c,
+                              })
+                            }
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="form-group">
+                  <label>معاينة مباشرة</label>
+                  <div className="ann-preview">
+                    <AnnouncementBar value={announcement} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Business / legal identity — يُطبع على الفواتير */}
           {activeTab === "business" && (
             <div className="settings-card">
@@ -1056,7 +1196,7 @@ const Settings: React.FC = () => {
                 <Mail size={22} />
                 <h2>إعدادات البريد الإلكتروني</h2>
               </div>
-              <p className="section-desc" style={{ marginBottom: "20px", color: "#64748b" }}>
+              <p className="section-desc" style={{ marginBottom: "20px", color: "#071B2B" }}>
                 إعداد SMTP لإرسال إشعارات الطلبات للعملاء تلقائياً
               </p>
               <div className="settings-form">
@@ -1132,9 +1272,9 @@ const Settings: React.FC = () => {
                     />
                   </div>
                 </div>
-                <div className="info-box" style={{ marginTop: "20px", padding: "15px", background: "#f1f5f9", borderRadius: "8px" }}>
+                <div className="info-box" style={{ marginTop: "20px", padding: "15px", background: "#D6E9EB", borderRadius: "8px" }}>
                   <h4 style={{ marginBottom: "10px", fontSize: "14px" }}>💡 إعدادات Gmail</h4>
-                  <ul style={{ fontSize: "13px", color: "#64748b", paddingRight: "20px" }}>
+                  <ul style={{ fontSize: "13px", color: "#071B2B", paddingRight: "20px" }}>
                     <li>خادم SMTP: <code>smtp.gmail.com</code></li>
                     <li>المنفذ: <code>587</code></li>
                     <li>يجب تفعيل المصادقة الثنائية وإنشاء "كلمة مرور التطبيق" من حسابك</li>

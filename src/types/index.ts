@@ -147,6 +147,8 @@ export interface Category {
   image?: string;
   subcategories?: Subcategory[];
   order: number;
+  hidden?: boolean; // مخفي من واجهة المتجر، ويظل ظاهراً في لوحة التحكم
+  homeHidden?: boolean; // لا يظهر في الصفحة الرئيسية فقط، ويبقى في صفحة المنتجات
   createdAt?: Date;
   updatedAt?: Date;
 }

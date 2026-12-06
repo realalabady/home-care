@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import { useStore } from "../../store/useStore";
+import { useStorefront } from "../../store/useStore";
 import "./Products.css";
 
 const Products: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const { products, categories } = useStore();
+  const { products, categories } = useStorefront();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [sortBy, setSortBy] = useState("newest");
   const [showFilters, setShowFilters] = useState(false);
@@ -15,7 +15,7 @@ const Products: React.FC = () => {
   const featuredParam = searchParams.get("featured");
   const searchParam = searchParams.get("search");
 
-  // فلترة الأقمشة
+  // فلترة المنتجات
   let filteredProducts = [...products];
 
   // فلتر حسب التصنيف
@@ -27,15 +27,15 @@ const Products: React.FC = () => {
     );
   }
 
-  // فلتر الأقمشة المختارة
+  // فلتر المنتجات المختارة
   if (featuredParam === "true") {
     filteredProducts = filteredProducts.filter((p) => p.featured);
   }
 
   // فلتر البحث: من رابط الصفحة وحده.
   // كان يقرأ أيضاً searchQuery العام، وهو نص حقل البحث في الرأس ويبقى في
-  // الذاكرة بعد إغلاق طبقة البحث. فمن بحث عن "كوري" ثم فتح "كل الأقمشة"
-  // يرى ثلاثة أصناف فقط وعنوان الصفحة يقول "كل الأقمشة"، بلا أي إشارة
+  // الذاكرة بعد إغلاق طبقة البحث. فمن بحث عن "كوري" ثم فتح "كل المنتجات"
+  // يرى ثلاثة أصناف فقط وعنوان الصفحة يقول "كل المنتجات"، بلا أي إشارة
   // إلى وجود فلتر. الفلتر الخفي أسوأ من غياب الفلتر.
   const activeSearch = searchParam;
   if (activeSearch) {
@@ -77,7 +77,7 @@ const Products: React.FC = () => {
       return cat?.name || categoryParam;
     }
     if (activeSearch) return `نتائج البحث: ${activeSearch}`;
-    return "كل الأقمشة";
+    return "كل المنتجات";
   };
 
   return (
@@ -140,7 +140,7 @@ const Products: React.FC = () => {
             <ul className="category-list">
               <li>
                 <Link to="/products" className={!categoryParam ? "active" : ""}>
-                  كل الأقمشة
+                  كل المنتجات
                 </Link>
               </li>
               {categories.map((cat) => (
@@ -166,10 +166,10 @@ const Products: React.FC = () => {
           </div>
         ) : (
           <div className="no-products">
-            <p>لا توجد أقمشة</p>
+            <p>لا توجد منتجات</p>
             {categoryParam && (
               <Link to="/products" className="btn btn-primary">
-                عرض كل الأقمشة
+                عرض كل المنتجات
               </Link>
             )}
           </div>

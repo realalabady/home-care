@@ -25,6 +25,7 @@ import { useStore } from "../../store/useStore";
 import { subscribeToOrders } from "../../services/firestore";
 import type { FirestoreOrder } from "../../services/firestore";
 import "./DashboardLayout.css";
+import "./dashboard-ui.css";
 
 const menuItems = [
   {
@@ -39,7 +40,7 @@ const menuItems = [
   { path: "/dashboard/customers", icon: Users, label: "العملاء" },
   { path: "/dashboard/messages", icon: MessageSquare, label: "الرسائل" },
   { path: "/dashboard/analytics", icon: BarChart3, label: "التقارير" },
-  { path: "/dashboard/legal", icon: FileText, label: "الصفحات القانونية" },
+  { path: "/dashboard/legal", icon: FileText, label: "القانونية" },
   { path: "/dashboard/settings", icon: Settings, label: "الإعدادات" },
 ];
 
@@ -133,13 +134,18 @@ const DashboardLayout: React.FC = () => {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("ar-SA", {
+    return new Intl.NumberFormat("ar-SA-u-nu-latn", {
       style: "currency",
       currency: "SAR",
     }).format(price);
   };
 
-  // إغلاق القائمة عند تغيير الصفحة على الجوال
+  // على الجوال تبدأ القائمة مغلقة، وتُغلق عند أي تنقّل (روابط أو رجوع المتصفح)
+  useEffect(() => {
+    const { sidebarOpen: open, toggleSidebar: toggle } = useStore.getState();
+    if (window.innerWidth <= 992 && open) toggle();
+  }, [location.pathname]);
+
   const handleNavClick = () => {
     if (window.innerWidth <= 992 && sidebarOpen) {
       toggleSidebar();
@@ -192,11 +198,11 @@ const DashboardLayout: React.FC = () => {
                 padding: "12px 20px 6px",
                 fontSize: "11px",
                 fontWeight: 700,
-                color: "rgba(255,255,255,0.4)",
+                color: "rgba(185, 228, 232,0.4)",
                 textTransform: "uppercase",
                 letterSpacing: "1px",
                 marginTop: "8px",
-                borderTop: "1px solid rgba(255,255,255,0.1)",
+                borderTop: "1px solid rgba(185, 228, 232,0.1)",
               }}
             >
               CJ Dropshipping

@@ -14,6 +14,7 @@ import { useStore } from "./store/useStore";
 
 // Layouts (loaded immediately - small components)
 import Header from "./components/Header/Header";
+import AnnouncementBar from "./components/AnnouncementBar/AnnouncementBar";
 import Footer from "./components/Footer/Footer";
 import { ToastProvider } from "./components/Toast/Toast";
 
@@ -33,10 +34,7 @@ const Contact = lazy(() => import("./pages/Contact/Contact"));
 const About = lazy(() => import("./pages/About/About"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword/ForgotPassword"));
 const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
-const Privacy = lazy(() => import("./pages/Legal/Privacy"));
-const Shipping = lazy(() => import("./pages/Legal/Shipping"));
-const Returns = lazy(() => import("./pages/Legal/Returns"));
-const FAQ = lazy(() => import("./pages/Legal/FAQ"));
+const LegalPageRoute = lazy(() => import("./pages/Legal/LegalPageRoute"));
 const OrderConfirmation = lazy(() => import("./pages/OrderConfirmation/OrderConfirmation"));
 const InvoiceView = lazy(() => import("./pages/InvoiceView/InvoiceView"));
 
@@ -73,7 +71,7 @@ const PageLoader: React.FC = () => (
       style={{
         width: "40px",
         height: "40px",
-        border: "3px solid #f3f3f3",
+        border: "3px solid var(--line)",
         borderTop: "3px solid var(--primary)",
         borderRadius: "50%",
         animation: "spin 0.8s linear infinite",
@@ -85,6 +83,7 @@ const PageLoader: React.FC = () => (
 // Store Layout Component
 const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <>
+    <AnnouncementBar />
     <Header />
     <main style={{ minHeight: "60vh" }}>
       <Suspense fallback={<PageLoader />}>{children}</Suspense>
@@ -94,8 +93,14 @@ const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const App: React.FC = () => {
-  const { setUser, setProducts, setCategories, setStoreInfo, setBusinessInfo } =
-    useStore();
+  const {
+    setUser,
+    setProducts,
+    setCategories,
+    setStoreInfo,
+    setBusinessInfo,
+    setAnnouncement,
+  } = useStore();
   const [loading, setLoading] = useState(true);
 
   // الاشتراك المركزي في المنتجات والتصنيفات وإعدادات المتجر
@@ -109,13 +114,14 @@ const App: React.FC = () => {
     const unsubSettings = subscribeToSettings((settings) => {
       if (settings?.store) setStoreInfo(settings.store);
       if (settings?.business) setBusinessInfo(settings.business);
+      if (settings?.announcement) setAnnouncement(settings.announcement);
     });
     return () => {
       unsubProducts();
       unsubCategories();
       unsubSettings();
     };
-  }, [setProducts, setCategories, setStoreInfo, setBusinessInfo]);
+  }, [setProducts, setCategories, setStoreInfo, setBusinessInfo, setAnnouncement]);
 
   // الحفاظ على جلسة المستخدم عند تحديث الصفحة
   useEffect(() => {
@@ -266,36 +272,12 @@ const App: React.FC = () => {
           }
         />
 
-        {/* Legal Pages */}
+        {/* Legal Pages — يضيفها الأدمن من /dashboard/legal */}
         <Route
-          path="/privacy"
+          path="/pages/:slug"
           element={
             <StoreLayout>
-              <Privacy />
-            </StoreLayout>
-          }
-        />
-        <Route
-          path="/shipping"
-          element={
-            <StoreLayout>
-              <Shipping />
-            </StoreLayout>
-          }
-        />
-        <Route
-          path="/returns"
-          element={
-            <StoreLayout>
-              <Returns />
-            </StoreLayout>
-          }
-        />
-        <Route
-          path="/faq"
-          element={
-            <StoreLayout>
-              <FAQ />
+              <LegalPageRoute />
             </StoreLayout>
           }
         />

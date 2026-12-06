@@ -72,11 +72,11 @@
 
 .btn-search {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
 }
 
 .btn-search:hover {
-  background: var(--primary-dark, #1d4ed8);
+  background: var(--primary-dark, var(--teal));
 }
 
 /* شبكة المنتجات */
@@ -88,7 +88,7 @@
 }
 
 .cj-product-card {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -97,13 +97,13 @@
 
 .cj-product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 20, 19, 0.08);
+  box-shadow: 0 8px 24px rgba(7, 27, 43, 0.08);
 }
 
 .cj-product-card .product-image-bg {
   width: 100%;
   height: 200px;
-  background-color: #f8f9fa;
+  background-color: var(--ivory);
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -147,13 +147,13 @@
 .cj-product-card .sell-price {
   font-size: 16px;
   font-weight: 700;
-  color: var(--success, #10b981);
+  color: var(--success, var(--ink));
 }
 
 .cj-product-card .product-category {
   font-size: 12px;
   color: var(--primary);
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(22, 125, 141, 0.08);
   padding: 4px 10px;
   border-radius: 20px;
   display: inline-block;
@@ -183,11 +183,11 @@
 
 .btn-import {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
 }
 
 .btn-import:hover {
-  background: var(--primary-dark, #1d4ed8);
+  background: var(--primary-dark, var(--teal));
 }
 
 .btn-detail {
@@ -207,7 +207,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(7, 27, 43, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -216,7 +216,7 @@
 }
 
 .cj-modal {
-  background: white;
+  background: var(--paper);
   border-radius: 16px;
   width: 100%;
   max-width: 700px;
@@ -252,7 +252,7 @@
   object-fit: contain;
   border-radius: 12px;
   margin-bottom: 20px;
-  background: #f8f9fa;
+  background: var(--ivory);
 }
 
 .cj-modal .detail-info {
@@ -308,7 +308,7 @@
 .variant-item:hover,
 .variant-item.selected {
   border-color: var(--primary);
-  background: rgba(37, 99, 235, 0.04);
+  background: rgba(22, 125, 141, 0.04);
 }
 
 .variant-item img {
@@ -385,8 +385,8 @@
 .import-settings .btn-import-confirm {
   width: 100%;
   padding: 12px;
-  background: var(--success, #10b981);
-  color: white;
+  background: var(--success, var(--teal));
+  color: var(--on-dark);
   border: none;
   border-radius: 8px;
   font-size: 15px;
@@ -416,7 +416,7 @@
 .cj-pagination button {
   padding: 8px 16px;
   border: 1px solid var(--border);
-  background: white;
+  background: var(--paper);
   border-radius: 6px;
   cursor: pointer;
   font-family: "Tajawal", sans-serif;
@@ -488,7 +488,7 @@
   bottom: 20px;
   left: 20px;
   background: var(--dark);
-  color: white;
+  color: var(--on-dark);
   padding: 12px 20px;
   border-radius: 8px;
   font-size: 14px;
@@ -498,7 +498,7 @@
 }
 
 .cj-toast.success {
-  background: var(--success, #10b981);
+  background: var(--success, var(--teal));
 }
 
 .cj-toast.error {

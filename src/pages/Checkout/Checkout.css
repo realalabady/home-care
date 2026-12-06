@@ -17,7 +17,7 @@
   justify-content: center;
   margin-bottom: 2rem;
   padding: 1.5rem;
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   box-shadow: var(--shadow);
 }
@@ -51,12 +51,12 @@
 
 .step.active .step-number {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
 }
 
 .step.completed .step-number {
   background: var(--success);
-  color: white;
+  color: var(--on-dark);
 }
 
 .step-label {
@@ -85,7 +85,7 @@
 }
 
 .form-card {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -246,7 +246,7 @@
   padding: 1.5rem;
   background: var(--bg);
   border-radius: 12px;
-  border: 2px solid #f5a623;
+  border: 2px solid var(--ice);
 }
 
 .tamara-info {
@@ -260,7 +260,7 @@
 
 .tamara-details h4 {
   margin-bottom: 1rem;
-  color: #333;
+  color: var(--ink);
   font-size: 1.1rem;
 }
 
@@ -277,27 +277,27 @@
   flex-direction: column;
   align-items: center;
   padding: 0.75rem 1rem;
-  background: white;
+  background: var(--paper);
   border-radius: 8px;
   min-width: 100px;
-  box-shadow: 0 2px 4px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 4px rgba(7, 27, 43, 0.06);
 }
 
 .tamara-installments .label {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--ink);
   margin-bottom: 0.25rem;
 }
 
 .tamara-installments .amount {
   font-size: 1rem;
   font-weight: 600;
-  color: #333;
+  color: var(--ink);
 }
 
 .tamara-note {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--ink);
   margin-bottom: 1rem;
 }
 
@@ -306,7 +306,7 @@
   padding: 1rem 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: white;
+  color: var(--on-dark);
   background: var(--primary);
   border: none;
   border-radius: 8px;
@@ -321,7 +321,7 @@
 .btn-tamara:hover:not(:disabled) {
   background: var(--primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+  box-shadow: 0 4px 12px rgba(185, 228, 232, 0.3);
 }
 
 .btn-tamara:disabled {
@@ -341,7 +341,7 @@
   padding: 1.5rem;
   background: var(--bg);
   border-radius: 16px;
-  border: 2px solid #1dd1a1;
+  border: 2px solid var(--ice);
   box-shadow: var(--shadow-sm);
 }
 
@@ -365,7 +365,7 @@
 
 .tabby-details h4 {
   margin-bottom: 1rem;
-  color: #2d3436;
+  color: var(--ink);
   font-size: 1.15rem;
   font-weight: 600;
 }
@@ -383,22 +383,22 @@
   flex-direction: column;
   align-items: center;
   padding: 0.75rem 1rem;
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   min-width: 85px;
-  box-shadow: 0 3px 10px rgba(29, 209, 161, 0.12);
-  border: 1px solid rgba(29, 209, 161, 0.2);
+  box-shadow: 0 3px 10px rgba(185, 228, 232, 0.12);
+  border: 1px solid rgba(185, 228, 232, 0.2);
   transition: all 0.3s ease;
 }
 
 .tabby-installments .installment:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(29, 209, 161, 0.2);
+  box-shadow: 0 5px 15px rgba(185, 228, 232, 0.2);
 }
 
 .tabby-installments .label {
   font-size: 0.75rem;
-  color: #636e72;
+  color: var(--ink);
   margin-bottom: 0.3rem;
   font-weight: 500;
 }
@@ -406,15 +406,15 @@
 .tabby-installments .amount {
   font-size: 1rem;
   font-weight: 700;
-  color: #1dd1a1;
+  color: var(--ink);
 }
 
 .tabby-note {
   font-size: 0.85rem;
-  color: #636e72;
+  color: var(--ink);
   margin-bottom: 1rem;
   padding: 0.5rem 1rem;
-  background: rgba(29, 209, 161, 0.08);
+  background: rgba(185, 228, 232, 0.08);
   border-radius: 8px;
   display: inline-block;
 }
@@ -424,7 +424,7 @@
   padding: 1rem 1.5rem;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--on-dark);
   background: var(--accent-green);
   border: none;
   border-radius: 12px;
@@ -434,13 +434,13 @@
   justify-content: center;
   gap: 0.5rem;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(29, 209, 161, 0.3);
+  box-shadow: 0 4px 15px rgba(185, 228, 232, 0.3);
 }
 
 .btn-tabby:hover:not(:disabled) {
   background: var(--accent-green);
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(29, 209, 161, 0.4);
+  box-shadow: 0 6px 20px rgba(185, 228, 232, 0.4);
 }
 
 .btn-tabby:disabled {
@@ -462,7 +462,7 @@
   padding: 1rem 1.5rem;
   margin: 1rem auto;
   background: var(--bg);
-  border: 2px solid #f5a623;
+  border: 2px solid var(--ice);
   border-radius: 12px;
   max-width: fit-content;
 }
@@ -473,7 +473,7 @@
 
 .payment-success-badge span {
   font-weight: 600;
-  color: #2e7d32;
+  color: var(--ink);
   font-size: 1.1rem;
 }
 
@@ -493,7 +493,7 @@
 
 /* Order Summary */
 .order-summary {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   box-shadow: var(--shadow);
   padding: 1.5rem;
@@ -598,7 +598,7 @@
 .order-success {
   text-align: center;
   padding: 3rem;
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   box-shadow: var(--shadow);
   animation: successFadeIn 0.6s ease;
@@ -662,7 +662,7 @@
 .login-required {
   text-align: center;
   padding: 3rem;
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   box-shadow: var(--shadow);
 }

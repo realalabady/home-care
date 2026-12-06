@@ -1,0 +1,49 @@
+.ann-bar {
+  overflow: hidden;
+  padding: 9px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  /* ltr حتى يبدأ المسار من اليسار وتكون إزاحة translateX متوقعة؛ النص نفسه يبقى rtl. */
+  direction: ltr;
+}
+
+.ann-track {
+  display: flex;
+  width: max-content;
+  animation: ann-scroll 40s linear infinite;
+}
+
+.ann-bar:hover .ann-track {
+  animation-play-state: paused;
+}
+
+.ann-group {
+  display: flex;
+}
+
+.ann-item {
+  direction: rtl;
+  padding: 0 24px;
+}
+
+.ann-item::after {
+  content: "•";
+  margin-inline-start: 48px;
+  opacity: 0.6;
+}
+
+@keyframes ann-scroll {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ann-track {
+    animation: none;
+  }
+}

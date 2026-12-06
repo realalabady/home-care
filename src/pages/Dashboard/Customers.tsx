@@ -12,6 +12,7 @@ import {
 import { subscribeToUsers, updateUserRole } from "../../services/firestore";
 import type { User as UserType } from "../../types";
 import "./Customers.css";
+import Pagination from "../../components/Pagination/Pagination";
 
 const Customers: React.FC = () => {
   const [users, setUsers] = useState<UserType[]>([]);
@@ -60,7 +61,7 @@ const Customers: React.FC = () => {
   };
 
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat("ar-SA", {
+    return new Intl.DateTimeFormat("ar-SA-u-nu-latn", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -199,40 +200,7 @@ const Customers: React.FC = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="pagination">
-            <span className="pagination-info">
-              عرض {(currentPage - 1) * itemsPerPage + 1}-
-              {Math.min(currentPage * itemsPerPage, filteredUsers.length)} من{" "}
-              {filteredUsers.length} مستخدم
-            </span>
-            <div className="pagination-buttons">
-              <button
-                className="pagination-btn"
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage((p) => p - 1)}
-              >
-                السابق
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                (page) => (
-                  <button
-                    key={page}
-                    className={`pagination-btn ${currentPage === page ? "active" : ""}`}
-                    onClick={() => setCurrentPage(page)}
-                  >
-                    {page}
-                  </button>
-                ),
-              )}
-              <button
-                className="pagination-btn"
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage((p) => p + 1)}
-              >
-                التالي
-              </button>
-            </div>
-          </div>
+          <Pagination page={currentPage} pageSize={itemsPerPage} total={filteredUsers.length} unit="عميل" onChange={setCurrentPage} />
         )}
       </div>
     </div>

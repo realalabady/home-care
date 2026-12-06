@@ -14,12 +14,27 @@ export interface StoreInfo {
 }
 
 export const DEFAULT_STORE_INFO: StoreInfo = {
-  storeName: "شاهه",
-  storeEmail: "Shahh8xx@gmail.com",
-  storePhone: "0555954561",
+  storeName: "HomeCare",
+  storeEmail: "shahh8xx@gmail.com",
+  storePhone: "0506730176",
   storeAddress: "المملكة العربية السعودية",
   currency: "SAR",
   language: "ar",
+};
+
+/** شريط الإعلان المتحرك أعلى الصفحة (من Firestore settings/store.announcement) */
+export interface Announcement {
+  enabled: boolean;
+  text: string;
+  bg: string;
+  color: string;
+}
+
+export const DEFAULT_ANNOUNCEMENT: Announcement = {
+  enabled: true,
+  text: "الشحن علينا! لفترة محدودة! تسوّق واستفد من الشحن المجاني.",
+  bg: "#071B2B",
+  color: "#ffffff",
 };
 
 interface StoreState {
@@ -52,6 +67,9 @@ interface StoreState {
   // الهوية النظامية للفاتورة (من Firestore settings/store.business)
   businessInfo: BusinessInfo;
   setBusinessInfo: (info: Partial<BusinessInfo>) => void;
+
+  announcement: Announcement;
+  setAnnouncement: (a: Partial<Announcement>) => void;
 
   // Wishlist (المفضلة)
   wishlist: string[];
@@ -174,6 +192,10 @@ export const useStore = create<StoreState>()(
       setBusinessInfo: (info) =>
         set((state) => ({ businessInfo: { ...state.businessInfo, ...info } })),
 
+      announcement: DEFAULT_ANNOUNCEMENT,
+      setAnnouncement: (a) =>
+        set((state) => ({ announcement: { ...state.announcement, ...a } })),
+
       // Wishlist
       wishlist: [],
       toggleWishlist: (productId) => {
@@ -199,3 +221,19 @@ export const useStore = create<StoreState>()(
     },
   ),
 );
+
+/**
+ * بيانات واجهة المتجر: الأقسام غير المخفية ومنتجاتها فقط.
+ * لوحة التحكم تستخدم useStore مباشرة لترى الأقسام المخفية أيضاً.
+ */
+export const useStorefront = () => {
+  const products = useStore((s) => s.products);
+  const categories = useStore((s) => s.categories);
+  const hiddenIds = new Set(
+    categories.filter((c) => c.hidden).map((c) => c.id),
+  );
+  return {
+    categories: categories.filter((c) => !c.hidden),
+    products: products.filter((p) => !hiddenIds.has(p.category)),
+  };
+};

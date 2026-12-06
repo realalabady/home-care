@@ -43,28 +43,28 @@ const Account: React.FC<AccountProps> = ({ initialTab }) => {
   const statusConfig = {
     pending: {
       label: "قيد الانتظار",
-      color: "#f59e0b",
-      bg: "#fef3c7",
+      color: "#071B2B",
+      bg: "#D6E9EB",
     },
     processing: {
       label: "قيد التجهيز",
-      color: "#3b82f6",
-      bg: "#dbeafe",
+      color: "#071B2B",
+      bg: "#D6E9EB",
     },
     shipped: {
       label: "تم الشحن",
-      color: "#8b5cf6",
-      bg: "#ede9fe",
+      color: "#071B2B",
+      bg: "#D6E9EB",
     },
     delivered: {
       label: "تم التسليم",
-      color: "#22c55e",
-      bg: "#dcfce7",
+      color: "#071B2B",
+      bg: "#D6E9EB",
     },
     cancelled: {
       label: "ملغي",
-      color: "#ef4444",
-      bg: "#fee2e2",
+      color: "#071B2B",
+      bg: "#D6E9EB",
     },
   };
 
@@ -230,6 +230,15 @@ const Account: React.FC<AccountProps> = ({ initialTab }) => {
                 <div className="content-card">
                   <div className="card-header">
                     <h2>الملف الشخصي</h2>
+                    <div className="card-actions">
+                    {isAdmin() && (
+                      <button
+                        className="btn btn-primary"
+                        onClick={() => navigate("/dashboard")}
+                      >
+                        لوحة التحكم
+                      </button>
+                    )}
                     {!editing ? (
                       <button
                         className="btn btn-outline"
@@ -246,6 +255,7 @@ const Account: React.FC<AccountProps> = ({ initialTab }) => {
                         {loading ? "جارٍ الحفظ…" : "حفظ"}
                       </button>
                     )}
+                    </div>
                   </div>
 
                   <div className="profile-form">
@@ -416,8 +426,8 @@ const Account: React.FC<AccountProps> = ({ initialTab }) => {
                                   <span
                                     className="status-badge"
                                     style={{
-                                      background: "#dcfce7",
-                                      color: "#22c55e",
+                                      background: "#D6E9EB",
+                                      color: "#071B2B",
                                       marginLeft: "8px",
                                     }}
                                   >
@@ -544,12 +554,12 @@ const Account: React.FC<AccountProps> = ({ initialTab }) => {
                   {wishlist.length === 0 ? (
                     <div className="empty-state">
                       <h3>القائمة فارغة</h3>
-                      <p>أضف أقمشة للمفضلة لتجدها هنا</p>
+                      <p>أضف منتجات للمفضلة لتجدها هنا</p>
                       <button
                         className="btn btn-primary"
                         onClick={() => navigate("/products")}
                       >
-                        تصفح الأقمشة
+                        تصفح المنتجات
                       </button>
                     </div>
                   ) : (

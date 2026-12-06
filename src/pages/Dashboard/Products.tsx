@@ -26,6 +26,7 @@ import { uploadImages } from "../../services/storage";
 import { scrapeProductByUrl, convertToProductVariants } from "../../services/scraperService";
 import type { Product, ProductVariantType, ProductVariant } from "../../types";
 import "./Products.css";
+import Pagination from "../../components/Pagination/Pagination";
 
 const Products: React.FC = () => {
   const { products, categories } = useStore();
@@ -81,7 +82,6 @@ const Products: React.FC = () => {
     return matchesSearch && matchesCategory && matchesStock;
   });
 
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const paginatedProducts = filteredProducts.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage,
@@ -299,7 +299,7 @@ const Products: React.FC = () => {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("ar-SA").format(price);
+    return new Intl.NumberFormat("ar-SA-u-nu-latn").format(price);
   };
 
   // تصدير المنتجات كملف CSV
@@ -332,7 +332,7 @@ const Products: React.FC = () => {
     });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `منتجات_${new Date().toLocaleDateString("ar-SA")}.csv`;
+    link.download = `منتجات_${new Date().toLocaleDateString("ar-SA-u-nu-latn")}.csv`;
     link.click();
   };
 
@@ -554,7 +554,7 @@ const Products: React.FC = () => {
           </button>
           <button
             className="btn btn-primary"
-            style={{ background: "#8b5cf6" }}
+            style={{ background: "#167D8D" }}
             onClick={() => {
               setProductUrl("");
               setShowUrlModal(true);
@@ -584,7 +584,7 @@ const Products: React.FC = () => {
           {selectedIds.size > 0 && (
             <button
               className="btn btn-outline"
-              style={{ color: "#ef4444", borderColor: "#ef4444" }}
+              style={{ color: "#071B2B", borderColor: "#071B2B" }}
               onClick={handleBulkDelete}
             >
               <Trash2 size={18} />
@@ -775,38 +775,7 @@ const Products: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="pagination">
-          <span className="pagination-info">
-            عرض {(currentPage - 1) * itemsPerPage + 1}-
-            {Math.min(currentPage * itemsPerPage, filteredProducts.length)} من{" "}
-            {filteredProducts.length} منتج
-          </span>
-          <div className="pagination-buttons">
-            <button
-              className="pagination-btn"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => p - 1)}
-            >
-              السابق
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                className={`pagination-btn ${currentPage === page ? "active" : ""}`}
-                onClick={() => setCurrentPage(page)}
-              >
-                {page}
-              </button>
-            ))}
-            <button
-              className="pagination-btn"
-              disabled={currentPage === totalPages || totalPages === 0}
-              onClick={() => setCurrentPage((p) => p + 1)}
-            >
-              التالي
-            </button>
-          </div>
-        </div>
+        <Pagination page={currentPage} pageSize={itemsPerPage} total={filteredProducts.length} unit="منتج" onChange={setCurrentPage} />
       </div>
 
       {/* Add/Edit Modal */}
@@ -1175,7 +1144,7 @@ const Products: React.FC = () => {
             <div className="modal-body">
               <p
                 style={{
-                  color: "#64748b",
+                  color: "#071B2B",
                   fontSize: "14px",
                   marginBottom: "16px",
                 }}
@@ -1184,10 +1153,10 @@ const Products: React.FC = () => {
               </p>
               <p
                 style={{
-                  color: "#8b5cf6",
+                  color: "#071B2B",
                   fontSize: "12px",
                   marginBottom: "12px",
-                  background: "#f5f3ff",
+                  background: "#D6E9EB",
                   padding: "8px 12px",
                   borderRadius: "8px",
                   lineHeight: "1.8",
@@ -1221,7 +1190,7 @@ const Products: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",
-                    color: "#8b5cf6",
+                    color: "#071B2B",
                     fontSize: "14px",
                     marginTop: "8px",
                   }}
@@ -1255,7 +1224,7 @@ const Products: React.FC = () => {
                 className="btn btn-primary"
                 onClick={handleAddDirectFromUrl}
                 disabled={urlLoading || !productUrl.trim()}
-                style={{ background: "#8b5cf6" }}
+                style={{ background: "#167D8D" }}
               >
                 {urlLoading ? (
                   <Loader className="spinner" size={16} />

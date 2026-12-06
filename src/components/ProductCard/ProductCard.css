@@ -47,7 +47,7 @@
 
 .product-tag-sale {
   background: var(--sale);
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .product-content {

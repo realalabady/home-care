@@ -6,7 +6,7 @@
 
 .about-hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 760px);
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
 }
@@ -29,15 +29,6 @@
   line-height: 1.95;
   color: var(--ink-soft);
   max-width: 48ch;
-}
-
-.about-figure {
-  margin: 0;
-}
-
-.about-photo {
-  aspect-ratio: 3 / 2;
-  border-radius: var(--radius-lg);
 }
 
 /* ---------- المعايير ---------- */
@@ -76,15 +67,6 @@
 }
 
 /* ---------- شريط الصورة ---------- */
-.about-band {
-  margin-block: var(--section);
-}
-
-.about-band-photo {
-  aspect-ratio: 21 / 9;
-  border-radius: 0;
-}
-
 /* ---------- الخاتمة ---------- */
 .about-close h2 {
   font-size: clamp(1.7rem, 3.4vw, 2.6rem);
@@ -115,9 +97,5 @@
   .criteria-row {
     grid-template-columns: 1fr;
     gap: 8px;
-  }
-
-  .about-band-photo {
-    aspect-ratio: 16 / 10;
   }
 }

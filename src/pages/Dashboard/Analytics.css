@@ -43,12 +43,12 @@
 }
 
 .summary-card {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   padding: 20px;
   display: flex;
   gap: 15px;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.06);
 }
 
 .card-icon {
@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--on-dark);
 }
 
 .card-icon.revenue { background: var(--accent-green); }
@@ -91,18 +91,18 @@
   font-size: 12px;
 }
 
-.card-change.positive { color: #10b981; }
-.card-change.negative { color: #ef4444; }
+.card-change.positive { color: var(--ink); }
+.card-change.negative { color: var(--ink); }
 .card-change.neutral { color: var(--gray); }
 
 /* Reports Section */
 .reports-section,
 .chart-section {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   padding: 25px;
   margin-bottom: 25px;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.06);
 }
 
 .section-header {
@@ -146,11 +146,11 @@
 }
 
 .reports-table tr.current-month {
-  background: #eff6ff;
+  background: var(--ivory);
 }
 
 .reports-table tr.current-month:hover {
-  background: #dbeafe;
+  background: var(--ivory);
 }
 
 .month-name {
@@ -162,13 +162,13 @@
   margin-right: 8px;
   padding: 3px 8px;
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
   border-radius: 10px;
   font-size: 11px;
 }
 
 .revenue-cell {
-  color: #10b981;
+  color: var(--ink);
   font-weight: 600;
 }
 

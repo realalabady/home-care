@@ -53,7 +53,7 @@ const ForgotPassword: React.FC = () => {
                   width: 60,
                   height: 60,
                   borderRadius: "50%",
-                  background: "#dcfce7",
+                  background: "#D6E9EB",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

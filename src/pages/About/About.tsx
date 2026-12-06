@@ -4,29 +4,29 @@ import { useStore } from "../../store/useStore";
 import { useReveal } from "../../hooks/useReveal";
 import "./About.css";
 
-// كيف نختار القماش — معايير لا شعارات. بلا أيقونات (BRAND.md §5).
+// كيف نختار القطعة — معايير لا شعارات.
 const CRITERIA = [
   {
-    k: "الوزن",
-    v: "نكتب الوزن بالغرام للمتر لكل طاقة. الوزن هو ما يقرر إن كان الثوب صيفياً أو شتوياً، لا اسم الموسم على الملصق.",
+    k: "الخامة",
+    v: "خشب طبيعي، معدن، رخام أو قماش مخملي. نكتب الخامة كما هي في وصف كل قطعة قبل الشراء.",
   },
   {
-    k: "الوقفة",
-    v: "واقف، نصف وقفة، ربع وقفة، منسدل. نجرّب الطاقة مطويّة قبل أن ندرجها، ونكتب درجتها كما هي.",
+    k: "المقاس",
+    v: "الطول والعرض والارتفاع بالسنتيمتر لكل قطعة، حتى تقيس مكانها في البيت قبل الطلب.",
   },
   {
-    k: "بلد النسج",
-    v: "ياباني، كوري، تايواني، تايلندي. البلد مكتوب لأنه يفرق في الملمس والثبات، لا كزينة تسويقية.",
+    k: "السعر",
+    v: "سعر واضح وشحن مجاني داخل المملكة. لا رسوم تظهر في آخر خطوة.",
   },
   {
-    k: "العرض والطول",
-    v: "عرض الطاقة وطولها مذكوران، حتى يعرف خيّاطك كم ثوباً تكفي قبل القص.",
+    k: "التسليم",
+    v: "قسم «تسليم فوري» لما هو جاهز في المستودع، وبقية القطع بمدة تجهيز مذكورة.",
   },
 ];
 
 const About: React.FC = () => {
   const { storeInfo } = useStore();
-  const storeName = storeInfo.storeName || "شاهه";
+  const storeName = storeInfo.storeName || "HomeCare";
   const revealRef = useReveal<HTMLDivElement>();
 
   return (
@@ -36,25 +36,14 @@ const About: React.FC = () => {
           <div className="reveal">
             <span className="meta about-eyebrow">عن {storeName}</span>
             <h1 className="display about-title">
-              نبيع القماش بمواصفته، لا بوصفه
+              أثاث منزلي بسعر مناسب ومواصفة واضحة
             </h1>
             <p className="about-lede">
-              {storeName} بيت أقمشة ثياب رجالية. نشتري الطاقة من النسّاج،
-              ونجرّبها، ونكتب عنها ما نعرفه بالضبط: الوزن، الوقفة، بلد النسج،
-              العرض. ثم نترك القرار لك ولخيّاطك.
+              {storeName} متخصصون في بيع منتجات الأثاث المنزلي بأسعار مناسبة
+              جداً: أسرّة، كنب، طاولات، كونسول، وحدات تخزين وديكورات — مع
+              مقاسات وخامات مكتوبة وشحن مجاني.
             </p>
           </div>
-          <figure className="about-figure reveal">
-            <div className="photo-frame about-photo">
-              <img
-                src="/images/atelier-cloth.jpg"
-                alt="قماش مفرود على طاولة القص"
-                className="photo"
-                width="1200"
-                height="800"
-              />
-            </div>
-          </figure>
         </div>
       </section>
 
@@ -62,7 +51,7 @@ const About: React.FC = () => {
         <div className="container">
           <div className="fold-rule" />
           <div className="criteria">
-            <h2 className="display criteria-title">كيف نختار الطاقة</h2>
+            <h2 className="display criteria-title">كيف نختار القطعة</h2>
             <dl className="criteria-list">
               {CRITERIA.map((c) => (
                 <div key={c.k} className="criteria-row reveal">
@@ -75,33 +64,20 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      <section className="about-band">
-        <div className="photo-frame about-band-photo">
-          <img
-            src="/images/editorial-brown-thobe.jpg"
-            alt="ثوب بني من صوف شتوي"
-            className="photo"
-            loading="lazy"
-            width="1600"
-            height="1067"
-          />
-        </div>
-      </section>
 
       <section className="section">
         <div className="container about-close">
           <div className="reveal">
             <h2 className="display">
-              القماش يُشترى مرة، ويُلبس مئة مرة
+              الأثاث يُشترى مرة، ويُستعمل كل يوم
             </h2>
             <p>
-              لذلك لا نستعجل التشكيلة. ندخل الطاقة إذا استحقت، ونخرجها إذا نزل
-              مستواها، ونكتب لك السبب في وصفها. إن لم تجد ما تبحث عنه، اسأل —
-              غالباً نعرف أين نجده.
+              لذلك لا نستعجل التشكيلة. ندخل القطعة إذا استحقت، ونخرجها إذا نزل
+              مستواها. إن لم تجد ما تبحث عنه، اسأل — غالباً نعرف أين نجده.
             </p>
             <div className="about-actions">
               <Link to="/products" className="btn btn-primary btn-lg">
-                تصفّح الأقمشة
+                تصفّح المنتجات
               </Link>
               <Link to="/contact" className="btn btn-secondary btn-lg">
                 اسألنا

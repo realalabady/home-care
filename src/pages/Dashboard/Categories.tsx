@@ -8,6 +8,9 @@ import {
   ChevronDown,
   ChevronRight,
   Loader,
+  Eye,
+  EyeOff,
+  Home,
   Smartphone,
   Laptop,
   Tv,
@@ -41,6 +44,8 @@ interface CategoryUI {
   name: string;
   nameEn: string;
   icon: string;
+  hidden: boolean;
+  homeHidden: boolean;
   productsCount: number;
   subcategories: { id: string; name: string; productsCount: number }[];
   order: number;
@@ -90,6 +95,8 @@ const Categories: React.FC = () => {
             ).length,
           })),
           order: c.order ?? 0,
+          hidden: !!c.hidden,
+          homeHidden: !!c.homeHidden,
         }));
         setCategories(categoriesUI);
         setStoreCategories(firestoreCategories);
@@ -162,6 +169,30 @@ const Categories: React.FC = () => {
         console.error("Error deleting category:", error);
         alert("حدث خطأ أثناء حذف التصنيف");
       }
+    }
+  };
+
+  // إظهار/إخفاء التصنيف في واجهة المتجر
+  const handleToggleHidden = async (category: CategoryUI) => {
+    try {
+      await updateCategoryInFirestore(category.id, {
+        hidden: !category.hidden,
+      });
+    } catch (error) {
+      console.error("Error toggling category visibility:", error);
+      alert("حدث خطأ أثناء تحديث حالة الظهور");
+    }
+  };
+
+  // إظهار/إخفاء التصنيف في الصفحة الرئيسية فقط
+  const handleToggleHome = async (category: CategoryUI) => {
+    try {
+      await updateCategoryInFirestore(category.id, {
+        homeHidden: !category.homeHidden,
+      });
+    } catch (error) {
+      console.error("Error toggling home visibility:", error);
+      alert("حدث خطأ أثناء تحديث الظهور في الرئيسية");
     }
   };
 
@@ -272,7 +303,10 @@ const Categories: React.FC = () => {
           {categories.map((category) => {
             const IconComponent = iconMap[category.icon] || Package;
             return (
-              <div key={category.id} className="category-item">
+              <div
+                key={category.id}
+                className={`category-item${category.hidden ? " is-hidden" : ""}`}
+              >
                 <div
                   className="category-main"
                   onClick={() => toggleExpand(category.id)}
@@ -303,7 +337,15 @@ const Categories: React.FC = () => {
                     <IconComponent size={20} />
                   </span>
                   <div className="category-info">
-                    <span className="category-name">{category.name}</span>
+                    <span className="category-name">
+                      {category.name}
+                      {category.hidden && (
+                        <span className="hidden-tag">مخفي</span>
+                      )}
+                      {!category.hidden && category.homeHidden && (
+                        <span className="hidden-tag">ليس في الرئيسية</span>
+                      )}
+                    </span>
                     <span className="category-count">
                       {category.productsCount} منتج
                     </span>
@@ -311,6 +353,41 @@ const Categories: React.FC = () => {
                   <div className="category-actions">
                     <button
                       className="action-btn"
+                      title={
+                        category.homeHidden
+                          ? "إظهار في الصفحة الرئيسية"
+                          : "إخفاء من الصفحة الرئيسية"
+                      }
+                      aria-pressed={!category.homeHidden}
+                      style={{ opacity: category.homeHidden ? 0.4 : 1 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleToggleHome(category);
+                      }}
+                    >
+                      <Home size={16} />
+                    </button>
+                    <button
+                      className="action-btn"
+                      title={
+                        category.hidden
+                          ? "إظهار في المتجر"
+                          : "إخفاء من المتجر"
+                      }
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleToggleHidden(category);
+                      }}
+                    >
+                      {category.hidden ? (
+                        <EyeOff size={16} />
+                      ) : (
+                        <Eye size={16} />
+                      )}
+                    </button>
+                    <button
+                      className="action-btn"
+                      title="تعديل"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleOpenModal(category);

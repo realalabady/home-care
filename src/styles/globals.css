@@ -1,93 +1,105 @@
 /* ============================================================
-   شاهه — نظام التصميم
+   HomeCare — نظام التصميم
    المرجع: BRAND.md. لا تضف قيمة لونية أو خطية خارج هذه الطبقة.
    الخطوط محمّلة عبر <link> في index.html.
    ============================================================ */
 
 :root {
   /* ============================================================
-     لوحة العميل: كستنائي، كراميل، زيتوني، قمحي.
-     أربعة ألوان فقط تحمل الصفحة، مع عاجي فاتح للأسطح.
+     HomeCare — لوحة المرجع: أزرق فولاذي واحد على رمادي فاتح.
+     القيم مأخوذة من المتجر المرجع (salla.sa/shahx).
      ============================================================ */
-  --chestnut: #622b14;
-  --caramel: #995f2f;
-  --olive: #978f66;
-  --wheat: #e4d6a9;
+  /* اللوحة: أربعة ألوان فقط. أي لون آخر مشتق منها (شفافية أو مزج). */
+  --navy: #071b2b;
+  --teal: #167d8d;
+  --ice: #b9e4e8;
+  --mist: #eeeeee;
+  --on-dark: #eeeeee;
+
+  --steel: var(--teal);
+  --steel-dark: var(--navy);
+  --steel-light: var(--teal);
+  --sand-wood: var(--teal);
 
   /* الأسطح */
-  --cream: #fbf8f2;
-  --ivory: #f5efe4;
-  --sand: #ece3d2;
-  --paper: #ffffff;
+  --cream: #eeeeee;
+  --ivory: #d6e9eb; /* ice 45% + mist */
+  --sand: #b9e4e8;
+  --paper: #f7f7f7; /* mist 50% + white */
 
   /* الحبر */
-  --ink: #2a1a10;
-  --ink-soft: #6d5c4c;
-  --ink-faint: #9b8a79;
-  --line: rgba(42, 26, 16, 0.14);
-  --line-soft: rgba(42, 26, 16, 0.08);
+  --ink: #071b2b;
+  --ink-soft: #2a3b48; /* navy 85% over mist */
+  --ink-faint: #4c5a66; /* navy 70% over mist, AA */
+  --line: rgba(7, 27, 43, 0.16);
+  --line-soft: rgba(7, 27, 43, 0.08);
 
-  --oxblood: #7a2f25;
-  --ok: #5d6b45;
+  --oxblood: var(--teal);
+  --ok: var(--teal);
 
   /* أسماء سابقة لا تزال مستعملة في بقية الصفحات ولوحة التحكم */
-  --cocoa: var(--chestnut);
-  --cocoa-deep: #4a2010;
-  --espresso: #2a1a10;
-  --camel: var(--caramel);
-  --cashmere: var(--wheat);
+  --chestnut: var(--teal);
+  --caramel: var(--teal);
+  --olive: var(--navy);
+  --wheat: var(--ice);
+  --cocoa: var(--teal);
+  --cocoa-deep: var(--navy);
+  --espresso: var(--ink);
+  --camel: var(--teal);
+  --cashmere: var(--ivory);
   --bone: var(--ivory);
   --bone-deep: var(--sand);
   --bg: var(--cream);
   --surface: var(--paper);
-  --mid: #b9a98f;
-  --primary: var(--chestnut);
-  --primary-dark: #4a2010;
-  --forest: var(--chestnut);
-  --forest-deep: #2a1a10;
-  --forest-soft: var(--caramel);
-  --amber: var(--caramel);
-  --amber-soft: var(--wheat);
-  --oud: var(--chestnut);
-  --oud-deep: #4a2010;
-  --brass: var(--caramel);
-  --midnight: #2a1a10;
-  --indigo: var(--olive);
-  --accent-blue: var(--olive);
-  --accent-green: var(--ok);
-  --danger: var(--oxblood);
-  --sale: var(--oxblood);
-  --secondary: var(--olive);
-  --success: var(--ok);
-  --warning: var(--caramel);
+  --mid: var(--ink-faint);
+  --primary: var(--teal);
+  --primary-dark: var(--navy);
+  --primary-rgb: 50, 61, 37;
+  --forest: var(--teal);
+  --forest-deep: var(--navy);
+  --forest-soft: var(--teal);
+  --amber: var(--teal);
+  --amber-soft: var(--ivory);
+  --oud: var(--navy);
+  --oud-deep: var(--navy);
+  --brass: var(--teal);
+  --midnight: var(--navy);
+  --indigo: var(--teal);
+  --accent-blue: var(--teal);
+  --accent-green: var(--teal);
+  --danger: var(--teal);
+  --sale: var(--teal);
+  --secondary: var(--navy);
+  --success: var(--teal);
+  --warning: var(--teal);
   --dark: var(--ink);
   --light: var(--cream);
   --gray: var(--ink-soft);
   --border: var(--line);
 
-  --display: "Amiri", "Noto Naskh Arabic", Georgia, serif;
-  --sans: "IBM Plex Sans Arabic", "SF Pro Display", "Helvetica Neue", sans-serif;
-  --mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+  --display: "Almarai", "Noto Naskh Arabic", Georgia, serif;
+  --sans: "Almarai", "SF Pro Display", "Helvetica Neue", sans-serif;
+  --mono: "Almarai", ui-monospace, monospace;
 
   --measure: 1320px;
   --gutter: 24px;
-  --section: 96px;
+  --section: 72px;
 
-  --radius-sm: 4px;
-  --radius: 8px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
 
-  --shadow-sm: 0 1px 2px rgba(42, 26, 16, 0.04);
-  --shadow-md: 0 4px 18px rgba(42, 26, 16, 0.07);
-  --shadow-lg: 0 18px 50px rgba(42, 26, 16, 0.1);
+  --shadow-sm: 0 1px 2px rgba(7, 27, 43, 0.05);
+  --shadow-md: 0 4px 16px rgba(7, 27, 43, 0.07);
+  --shadow-lg: 0 16px 40px rgba(7, 27, 43, 0.1);
   --shadow-primary: var(--shadow-md);
   --shadow-success: var(--shadow-md);
   --shadow-danger: var(--shadow-md);
 
-  --gradient-primary: var(--chestnut);
+  --gradient-primary: var(--teal);
   --gradient-success: var(--ok);
   --gradient-danger: var(--oxblood);
-  --gradient-gold: var(--caramel);
+  --gradient-gold: var(--sand-wood);
   --gradient-dark: var(--ink);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -210,7 +222,7 @@ textarea {
 }
 
 ::selection {
-  background: var(--oud);
+  background: var(--teal);
   color: var(--bone);
 }
 
@@ -260,7 +272,7 @@ textarea {
   top: -3px;
   width: 22%;
   height: 1px;
-  background: var(--oud);
+  background: var(--teal);
 }
 
 .section-head {
@@ -320,12 +332,14 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--navy);
+  color: var(--mist);
+  font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: var(--oud);
+  background: var(--teal);
+  color: var(--mist);
 }
 
 .btn-secondary {
@@ -340,11 +354,11 @@ textarea {
 
 .btn-success {
   background: var(--ok);
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .btn-success:hover {
-  background: #445c40;
+  background: var(--teal);
 }
 
 .btn-outline {
@@ -354,17 +368,17 @@ textarea {
 }
 
 .btn-outline:hover {
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--navy);
+  color: var(--mist);
 }
 
 .btn-danger {
   background: var(--sale);
-  color: #fff;
+  color: var(--on-dark);
 }
 
 .btn-danger:hover {
-  background: #74251f;
+  background: var(--ink-soft);
 }
 
 .btn-ghost {
@@ -425,7 +439,7 @@ textarea {
 .form-textarea:focus {
   outline: none;
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(74, 58, 44, 0.08);
+  box-shadow: 0 0 0 3px rgba(7, 27, 43, 0.08);
 }
 
 .form-input:hover:not(:focus),
@@ -554,22 +568,22 @@ textarea {
 }
 
 .badge-success {
-  background: #edf1ec;
-  color: #3c5538;
+  background: var(--ivory);
+  color: var(--ink);
 }
 
 .badge-warning {
-  background: #f7efe3;
-  color: #7d5c2c;
+  background: var(--ivory);
+  color: var(--ink);
 }
 
 .badge-danger {
-  background: #f6e9e8;
+  background: var(--ivory);
   color: var(--sale);
 }
 
 .badge-info {
-  background: #e9edf1;
+  background: var(--ivory);
   color: var(--indigo);
 }
 
@@ -755,46 +769,48 @@ textarea {
    المكوّنات نفسها تعمل داخل الفاتح والداكن.
    ============================================ */
 .band {
-  background: var(--chestnut);
-  color: var(--wheat);
-  --ink: #f6eedd;
-  --ink-soft: #d9c9a8;
-  --line: rgba(228, 214, 169, 0.22);
-  --line-soft: rgba(228, 214, 169, 0.12);
-  --paper: var(--caramel);
-  --cream: var(--chestnut);
-  --ivory: var(--chestnut);
-  --bone: var(--chestnut);
-  --sand: #4a2010;
-  --bone-deep: #4a2010;
-  --mid: #b79a74;
+  background: var(--navy);
+  color: var(--ice);
+  --ink: var(--ice);
+  --ink-soft: rgba(185, 228, 232, 0.85);
+  --ink-faint: rgba(185, 228, 232, 0.7);
+  --line: rgba(185, 228, 232, 0.25);
+  --line-soft: rgba(185, 228, 232, 0.12);
+  --paper: rgba(185, 228, 232, 0.08);
+  --cream: var(--navy);
+  --ivory: rgba(185, 228, 232, 0.08);
+  --bone: rgba(185, 228, 232, 0.08);
+  --sand: rgba(185, 228, 232, 0.14);
+  --bone-deep: rgba(185, 228, 232, 0.14);
+  --mid: rgba(185, 228, 232, 0.7);
 }
 
 .band-caramel {
-  background: var(--caramel);
-  --cream: var(--caramel);
-  --ivory: var(--caramel);
-  --bone: var(--caramel);
-  --paper: #a96d39;
+  background: var(--teal);
+  --cream: var(--teal);
+  --ivory: var(--teal);
+  --bone: var(--teal);
+  --paper: var(--navy);
 }
 
 .band h1,
 .band h2,
 .band h3 {
-  color: var(--wheat);
+  color: var(--ice);
 }
 
 .band .btn-primary {
-  background: var(--wheat);
-  color: var(--chestnut);
+  background: var(--ice);
+  color: var(--navy);
 }
 
 .band .btn-primary:hover {
-  background: #f0e6c4;
+  background: var(--mist);
+  color: var(--navy);
 }
 
 .band .btn-secondary {
-  border-color: rgba(228, 214, 169, 0.4);
+  border-color: rgba(185, 228, 232, 0.4);
   color: var(--wheat);
 }
 

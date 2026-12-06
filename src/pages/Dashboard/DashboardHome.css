@@ -22,121 +22,101 @@
    ============================================ */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
+/* بطاقة رقم: العنوان والأيقونة في سطر، الرقم كبير تحته، والتغيّر سطر صغير */
 .stat-card {
-  background: white;
-  border-radius: 20px;
-  padding: 28px;
-  display: flex;
-  gap: 20px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(20, 20, 19, 0.06);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--primary);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "content icon";
+  align-items: start;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid rgba(7, 27, 43, 0.09);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(7, 27, 43, 0.04), 0 6px 20px rgba(7, 27, 43, 0.04);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 .stat-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-}
-
-.stat-card:hover::before {
-  opacity: 1;
+  border-color: rgba(22, 125, 141, 0.35);
+  transform: translateY(-2px);
 }
 
 .stat-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+  grid-area: icon;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(22, 125, 141, 0.1) !important; /* يتجاوز اللون المضمّن القديم */
+  color: var(--teal) !important;
 }
 
-.stat-icon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  background: inherit;
-  opacity: 0.15;
-  filter: blur(8px);
-  transform: translateY(4px);
+.stat-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .stat-content {
-  flex: 1;
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .stat-title {
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-  display: block;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-faint);
 }
 
 .stat-value {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin-bottom: 12px;
 }
 
 .stat-value .value {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 800;
+  line-height: 1.2;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-value .unit {
-  font-size: 15px;
-  color: var(--mid);
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-faint);
 }
 
 .stat-change {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 30px;
-  font-weight: 600;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .stat-change.up {
-  color: var(--accent-green);
-  background: rgba(120, 140, 93, 0.12);
+  color: #067647;
 }
 
 .stat-change.down {
-  color: var(--danger);
-  background: rgba(192, 57, 43, 0.12);
+  color: #b42318;
 }
 
 .stat-change .period {
-  color: var(--ink-soft);
-  margin-right: 5px;
+  color: var(--ink-faint);
   font-weight: 500;
 }
 
@@ -151,11 +131,11 @@
 }
 
 .chart-card {
-  background: white;
+  background: var(--paper);
   border-radius: 20px;
   padding: 28px;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(20, 20, 19, 0.06);
+  border: 1px solid rgba(7, 27, 43, 0.06);
   transition: all 0.3s ease;
 }
 
@@ -328,7 +308,7 @@
 }
 
 .product-item:hover {
-  background: white;
+  background: var(--paper);
   border-color: var(--primary);
   transform: translateX(-6px);
   box-shadow: var(--shadow-sm);
@@ -343,7 +323,7 @@
   justify-content: center;
   font-weight: 800;
   font-size: 14px;
-  color: white;
+  color: var(--on-dark);
 }
 
 .product-item:nth-child(1) .product-rank {
@@ -363,7 +343,7 @@
 
 .product-item:nth-child(n+4) .product-rank {
   background: var(--primary);
-  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.08);
+  box-shadow: 0 4px 12px rgba(7, 27, 43, 0.08);
 }
 
 .product-info {
@@ -388,7 +368,7 @@
   font-weight: 700;
   font-size: 15px;
   color: var(--accent-green);
-  background: rgba(120, 140, 93, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   padding: 6px 12px;
   border-radius: 20px;
 }
@@ -397,10 +377,10 @@
    📦 ORDERS CARD
    ============================================ */
 .orders-card {
-  background: white;
+  background: var(--paper);
   border-radius: 20px;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(20, 20, 19, 0.06);
+  border: 1px solid rgba(7, 27, 43, 0.06);
   overflow: hidden;
 }
 
@@ -445,7 +425,7 @@
 
 .card-header .view-all:hover {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
 }
 
 /* ============================================
@@ -463,27 +443,27 @@
 }
 
 .status-pending {
-  background: rgba(217, 119, 87, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--primary);
 }
 
 .status-processing {
-  background: rgba(106, 155, 204, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--accent-blue);
 }
 
 .status-shipped {
-  background: rgba(106, 155, 204, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--accent-blue);
 }
 
 .status-delivered {
-  background: rgba(120, 140, 93, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--accent-green);
 }
 
 .status-cancelled {
-  background: rgba(192, 57, 43, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--danger);
 }
 
@@ -502,8 +482,8 @@
 
 @media (max-width: 768px) {
   .stats-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .stat-card {

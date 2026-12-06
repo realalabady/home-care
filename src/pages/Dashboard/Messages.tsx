@@ -70,7 +70,7 @@ const Messages: React.FC = () => {
   };
 
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat("ar-SA", {
+    return new Intl.DateTimeFormat("ar-SA-u-nu-latn", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -212,7 +212,7 @@ const Messages: React.FC = () => {
             <div className="modal-footer">
               <button
                 className="btn btn-outline"
-                style={{ color: "#ef4444", borderColor: "#ef4444" }}
+                style={{ color: "#071B2B", borderColor: "#071B2B" }}
                 onClick={() =>
                   selectedMessage.id && handleDelete(selectedMessage.id)
                 }

@@ -5,19 +5,6 @@
   background: var(--espresso);
 }
 
-/* ---------- شريط الخدمة ---------- */
-.footer-service {
-  border-bottom: 1px solid var(--line);
-}
-
-.footer-service p {
-  padding-block: 30px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: #b5a699;
-  max-width: 70ch;
-}
-
 /* ---------- الجسم ---------- */
 .footer-main {
   padding-block: 64px 48px;
@@ -25,7 +12,10 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  /* عمود القانونية يظهر فقط إذا أضاف الأدمن صفحات، فالأعمدة تلقائية */
+  grid-template-columns: 1.6fr;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 48px;
 }
 
@@ -106,14 +96,14 @@
   display: block;
   padding: 9px;
   border-radius: 10px;
-  background: #f6f1e6;
+  background: var(--ivory);
   line-height: 0;
   transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 
 .footer-cr-qr:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 26px rgba(7, 27, 43, 0.28);
 }
 
 .footer-cr-qr img {
@@ -199,6 +189,7 @@
 @media (max-width: 992px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
     gap: 40px;
   }
 

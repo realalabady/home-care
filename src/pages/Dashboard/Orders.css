@@ -28,14 +28,14 @@
 }
 
 .stat-item {
-  background: white;
+  background: var(--paper);
   border-radius: 18px;
   padding: 24px;
   display: flex;
   align-items: center;
   gap: 18px;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(20, 20, 19, 0.06);
+  border: 1px solid rgba(7, 27, 43, 0.06);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
@@ -83,7 +83,7 @@
 }
 
 .stat-icon.pending {
-  background: rgba(217, 119, 87, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--primary);
 }
 
@@ -92,7 +92,7 @@
 }
 
 .stat-icon.processing {
-  background: rgba(106, 155, 204, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--accent-blue);
 }
 
@@ -101,8 +101,8 @@
 }
 
 .stat-icon.shipped {
-  background: rgba(106, 155, 204, 0.12);
-  color: #8b5cf6;
+  background: rgba(22, 125, 141, 0.12);
+  color: var(--ink);
 }
 
 .stat-item:has(.stat-icon.shipped)::before {
@@ -110,7 +110,7 @@
 }
 
 .stat-icon.delivered {
-  background: rgba(120, 140, 93, 0.12);
+  background: rgba(22, 125, 141, 0.12);
   color: var(--accent-green);
 }
 
@@ -185,17 +185,17 @@
 
 .status-select:hover {
   transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.08);
+  box-shadow: 0 4px 12px rgba(7, 27, 43, 0.08);
 }
 
 .status-select:focus {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(20, 20, 19, 0.08);
+  box-shadow: 0 0 0 4px rgba(7, 27, 43, 0.08);
 }
 
 .status-select option {
-  background: white;
-  color: #333;
+  background: var(--paper);
+  color: var(--ink);
   padding: 10px;
 }
 
@@ -257,18 +257,18 @@
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.2s ease;
-  background: white;
+  background: var(--paper);
 }
 
 .form-select:focus,
 .form-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(22, 125, 141, 0.1);
 }
 
 .form-input::placeholder {
-  color: #9ca3af;
+  color: var(--ink);
 }
 
 /* Responsive */
@@ -290,7 +290,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(7, 27, 43, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -301,14 +301,14 @@
 }
 
 .modal {
-  background: white;
+  background: var(--paper);
   border-radius: 24px;
   width: 100%;
   max-width: 700px;
   max-height: 90vh;
   overflow: hidden;
   animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 25px 60px rgba(7, 27, 43, 0.3);
   display: flex;
   flex-direction: column;
 }
@@ -360,8 +360,8 @@
 }
 
 .close-btn:hover {
-  background: #ef4444;
-  color: white;
+  background: var(--teal);
+  color: var(--on-dark);
   transform: scale(1.1);
 }
 

@@ -19,7 +19,13 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
-export const db = getFirestore(app);
+
+// قاعدة Firestore المسمّاة. المشروع يحتوي أكثر من قاعدة؛ المتاجر الجديدة تعيش
+// في estore2 وليس في (default). غياب المتغيّر يعني (default) كما كان سابقاً.
+export const DATABASE_ID =
+  (import.meta.env.VITE_FIREBASE_DATABASE_ID as string | undefined) || "(default)";
+
+export const db = getFirestore(app, DATABASE_ID);
 export const auth = getAuth(app);
 export const storage = getStorage(app);
 export { analytics };

@@ -4,7 +4,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 253, 249, 0.86);
+  background: rgba(185, 228, 232, 0.86);
   backdrop-filter: saturate(150%) blur(14px);
   -webkit-backdrop-filter: saturate(150%) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -85,10 +85,20 @@
 }
 
 .bar-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--camel);
+  line-height: 1;
+  /* fixed hex: theme vars flip in dark mode and match the button bg */
+  background: #eeeeee;
+  color: #071b2b;
 }
 
 .bar-burger {
@@ -111,7 +121,7 @@
 .search-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(31, 25, 21, 0.44);
+  background: rgba(7, 27, 43, 0.44);
   border: none;
   cursor: default;
   z-index: 0;

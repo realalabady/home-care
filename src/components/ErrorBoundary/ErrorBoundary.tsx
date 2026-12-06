@@ -45,23 +45,23 @@ class ErrorBoundary extends React.Component<
             direction: "rtl",
             textAlign: "center",
             padding: "20px",
-            background: "#f8fafc",
+            background: "#D6E9EB",
           }}
         >
           <div
             style={{
-              background: "#fff",
+              background: "#F7F7F7",
               borderRadius: "16px",
               padding: "40px",
               maxWidth: "500px",
-              boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
+              boxShadow: "0 4px 24px rgba(7, 27, 43,0.08)",
             }}
           >
             <div style={{ fontSize: "64px", marginBottom: "16px" }}>⚠️</div>
             <h1
               style={{
                 fontSize: "24px",
-                color: "#1e293b",
+                color: "#071B2B",
                 marginBottom: "12px",
               }}
             >
@@ -69,7 +69,7 @@ class ErrorBoundary extends React.Component<
             </h1>
             <p
               style={{
-                color: "#64748b",
+                color: "#071B2B",
                 marginBottom: "24px",
                 lineHeight: 1.6,
               }}
@@ -82,11 +82,11 @@ class ErrorBoundary extends React.Component<
                   marginBottom: "24px",
                   textAlign: "left",
                   direction: "ltr",
-                  background: "#fef2f2",
+                  background: "#D6E9EB",
                   padding: "12px",
                   borderRadius: "8px",
                   fontSize: "13px",
-                  color: "#ef4444",
+                  color: "#071B2B",
                 }}
               >
                 <summary style={{ cursor: "pointer", marginBottom: "8px" }}>
@@ -98,8 +98,8 @@ class ErrorBoundary extends React.Component<
             <button
               onClick={this.handleReload}
               style={{
-                background: "#3b82f6",
-                color: "#fff",
+                background: "#167D8D",
+                color: "#B9E4E8",
                 border: "none",
                 borderRadius: "10px",
                 padding: "12px 32px",

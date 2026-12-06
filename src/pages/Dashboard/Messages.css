@@ -12,7 +12,7 @@
 }
 
 .messages-card {
-  background: #fff;
+  background: var(--paper);
   border-radius: 12px;
   border: 1px solid var(--line);
   overflow: hidden;
@@ -36,11 +36,11 @@
   background: var(--bg);
 }
 .message-item.unread {
-  background: #eff6ff;
+  background: var(--ivory);
   border-right: 3px solid var(--accent-blue);
 }
 .message-item.selected {
-  background: #dbeafe;
+  background: var(--ivory);
 }
 
 .message-icon {
@@ -76,7 +76,7 @@
 .message-subject {
   font-size: 13px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--ink);
   display: block;
   margin-bottom: 4px;
 }
@@ -111,12 +111,12 @@
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #1e293b;
+  color: var(--ink);
 }
 .message-body p {
   font-size: 14px;
   line-height: 1.8;
-  color: #334155;
+  color: var(--ink);
   white-space: pre-wrap;
 }
 

@@ -41,11 +41,11 @@
 
 .btn-sync {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
 }
 
 .btn-sync:hover {
-  background: var(--primary-dark, #1d4ed8);
+  background: var(--primary-dark, var(--teal));
 }
 
 .btn-sync:disabled {
@@ -62,7 +62,7 @@
 }
 
 .cj-stat-card {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   border: 1px solid var(--border);
   padding: 20px;
@@ -82,12 +82,12 @@
 }
 
 .cj-stat-card.balance .stat-value {
-  color: var(--success, #10b981);
+  color: var(--success, var(--ink));
 }
 
 /* جدول الطلبات */
 .cj-orders-table-wrapper {
-  background: white;
+  background: var(--paper);
   border-radius: 12px;
   border: 1px solid var(--border);
   overflow-x: auto;
@@ -121,7 +121,7 @@
 }
 
 .cj-orders-table tr:hover {
-  background: rgba(37, 99, 235, 0.02);
+  background: rgba(22, 125, 141, 0.02);
 }
 
 /* شارات الحالة */
@@ -134,42 +134,42 @@
 }
 
 .cj-status-badge.pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.processing {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.shipped {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.delivered {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.cancelled {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.created {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.unpaid {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--ivory);
+  color: var(--ink);
 }
 .cj-status-badge.unshipped {
-  background: #fce7f3;
-  color: #9d174d;
+  background: var(--ivory);
+  color: var(--ink);
 }
 
 .cj-badge {
   padding: 2px 8px;
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
   border-radius: 4px;
   font-size: 10px;
   font-weight: 700;
@@ -246,7 +246,7 @@
 }
 
 .tracking-step .step-dot svg {
-  color: white;
+  color: var(--on-dark);
 }
 
 .tracking-step .step-info {
@@ -268,7 +268,7 @@
 /* الرصيد */
 .balance-card {
   background: var(--accent-blue);
-  color: white;
+  color: var(--on-dark);
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 24px;

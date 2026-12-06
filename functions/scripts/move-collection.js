@@ -57,7 +57,9 @@ admin.initializeApp({
   projectId: process.env.GCLOUD_PROJECT || process.env.FIREBASE_PROJECT_ID,
 });
 
-const db = admin.firestore();
+const { getFirestore } = require("firebase-admin/firestore");
+// نفس القاعدة المسمّاة التي يستخدمها التطبيق؛ بدونها تكتب السكربتات في (default).
+const db = getFirestore(admin.app(), process.env.FIRESTORE_DATABASE_ID || "(default)");
 
 async function commitInBatches(items, apply) {
   let batch = db.batch();

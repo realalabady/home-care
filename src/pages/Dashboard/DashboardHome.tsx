@@ -40,7 +40,7 @@ const DashboardHome: React.FC = () => {
   }, []);
 
   const formatNumber = (num: number) => {
-    return new Intl.NumberFormat("ar-SA").format(num);
+    return new Intl.NumberFormat("ar-SA-u-nu-latn").format(num);
   };
 
   // حساب التغيير الشهري الحقيقي
@@ -134,7 +134,7 @@ const DashboardHome: React.FC = () => {
         .filter((o) => o.status === "delivered")
         .reduce((s, o) => s + o.total, 0);
       data.push({
-        label: d.toLocaleDateString("ar-SA", { month: "short" }),
+        label: d.toLocaleDateString("ar-SA-u-nu-latn", { month: "short" }),
         revenue: rev,
       });
     }
@@ -154,7 +154,7 @@ const DashboardHome: React.FC = () => {
         ? ("down" as const)
         : ("up" as const),
       icon: DollarSign,
-      color: "#22c55e",
+      color: "#071B2B",
     },
     {
       title: "إجمالي الطلبات",
@@ -162,7 +162,7 @@ const DashboardHome: React.FC = () => {
       change: ordersChange,
       trend: ordersChange.startsWith("-") ? ("down" as const) : ("up" as const),
       icon: ShoppingCart,
-      color: "#3b82f6",
+      color: "#071B2B",
     },
     {
       title: "المنتجات",
@@ -170,7 +170,7 @@ const DashboardHome: React.FC = () => {
       change: "",
       trend: "up" as const,
       icon: Package,
-      color: "#8b5cf6",
+      color: "#071B2B",
     },
     {
       title: "التصنيفات",
@@ -178,7 +178,7 @@ const DashboardHome: React.FC = () => {
       change: "",
       trend: "up" as const,
       icon: Tags,
-      color: "#f59e0b",
+      color: "#071B2B",
     },
   ];
 
@@ -200,19 +200,17 @@ const DashboardHome: React.FC = () => {
                 <span className="value">{stat.value}</span>
                 {stat.unit && <span className="unit">{stat.unit}</span>}
               </div>
-              <div className={`stat-change ${stat.trend}`}>
-                {stat.change ? (
-                  <>
-                    {stat.trend === "up" ? (
-                      <TrendingUp size={16} />
-                    ) : (
-                      <TrendingDown size={16} />
-                    )}
-                    <span>{stat.change}</span>
-                    <span className="period">من الشهر الماضي</span>
-                  </>
-                ) : null}
-              </div>
+              {stat.change && (
+                <div className={`stat-change ${stat.trend}`}>
+                  {stat.trend === "up" ? (
+                    <TrendingUp size={14} />
+                  ) : (
+                    <TrendingDown size={14} />
+                  )}
+                  <span dir="ltr">{stat.change}</span>
+                  <span className="period">عن الشهر الماضي</span>
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -256,7 +254,7 @@ const DashboardHome: React.FC = () => {
                     <div
                       style={{
                         height: `${Math.max((d.revenue / maxChartRevenue) * 140, 4)}px`,
-                        background: "linear-gradient(180deg, #3b82f6, #2563eb)",
+                        background: "linear-gradient(180deg, #167D8D, #167D8D)",
                         borderRadius: "6px 6px 0 0",
                         transition: "height 0.3s",
                       }}
@@ -265,7 +263,7 @@ const DashboardHome: React.FC = () => {
                     <span
                       style={{
                         fontSize: "11px",
-                        color: "#64748b",
+                        color: "#071B2B",
                         marginTop: "6px",
                         display: "block",
                       }}
@@ -359,32 +357,32 @@ const DashboardHome: React.FC = () => {
                     pending: {
                       label: "قيد الانتظار",
                       icon: Clock,
-                      color: "#f59e0b",
-                      bg: "#fef3c7",
+                      color: "#071B2B",
+                      bg: "#D6E9EB",
                     },
                     processing: {
                       label: "قيد التجهيز",
                       icon: Package,
-                      color: "#3b82f6",
-                      bg: "#dbeafe",
+                      color: "#071B2B",
+                      bg: "#D6E9EB",
                     },
                     shipped: {
                       label: "تم الشحن",
                       icon: Truck,
-                      color: "#8b5cf6",
-                      bg: "#ede9fe",
+                      color: "#071B2B",
+                      bg: "#D6E9EB",
                     },
                     delivered: {
                       label: "تم التسليم",
                       icon: CheckCircle,
-                      color: "#22c55e",
-                      bg: "#dcfce7",
+                      color: "#071B2B",
+                      bg: "#D6E9EB",
                     },
                     cancelled: {
                       label: "ملغي",
                       icon: XCircle,
-                      color: "#ef4444",
-                      bg: "#fee2e2",
+                      color: "#071B2B",
+                      bg: "#D6E9EB",
                     },
                   };
                   const status = statusMap[order.status] || statusMap.pending;
@@ -416,9 +414,9 @@ const DashboardHome: React.FC = () => {
                       </td>
                       <td>
                         {order.createdAt instanceof Date
-                          ? order.createdAt.toLocaleDateString("ar-SA")
+                          ? order.createdAt.toLocaleDateString("ar-SA-u-nu-latn")
                           : new Date(order.createdAt).toLocaleDateString(
-                              "ar-SA",
+                              "ar-SA-u-nu-latn",
                             )}
                       </td>
                     </tr>

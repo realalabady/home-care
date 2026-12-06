@@ -17,6 +17,7 @@ import type { Product, Category } from "../types";
 import { useStore } from "../store/useStore";
 import { buildInvoiceSnapshot } from "../utils/invoice";
 import type { BusinessInfo } from "../config/business";
+import type { Announcement } from "../store/useStore";
 
 // كل المسارات هنا مقيّدة بمتجر واحد (stores/{STORE_ID}/...) عبر storeCol/storeDoc.
 // لا تستخدم collection(db, "...") مباشرة: المسارات العامة مشتركة بين كل المتاجر
@@ -504,6 +505,7 @@ export interface StoreSettings {
   // الهوية النظامية والفاتورة. الاسم "business" لا "legal": مستند
   // settings/legal مأخوذ أصلاً لنصوص الصفحات النظامية (الشحن، الاسترجاع...).
   business?: Partial<BusinessInfo>;
+  announcement?: Partial<Announcement>;
   updatedAt?: Date;
 }
 
@@ -696,28 +698,17 @@ export const updateOrderCJData = async (
 // firestore.rules — the catch-all `settings/{settingId}` rule is admin-only
 // read and would otherwise hide the pages from customers).
 
-import type { LegalContent } from "../data/legalContent";
+import { normalizePages, type LegalPage } from "../data/legalContent";
 
-export const getLegalContent =
-  async (): Promise<Partial<LegalContent> | null> => {
-    const docRef = storeDoc("settings", "legal");
-    const docSnap = await getDoc(docRef);
-    if (docSnap.exists()) {
-      return docSnap.data() as Partial<LegalContent>;
-    }
-    return null;
-  };
+export const getLegalPages = async (): Promise<LegalPage[]> => {
+  const docSnap = await getDoc(storeDoc("settings", "legal"));
+  return docSnap.exists() ? normalizePages(docSnap.data().pages) : [];
+};
 
-export const updateLegalContent = async (
-  content: Partial<LegalContent>,
-): Promise<void> => {
-  const docRef = storeDoc("settings", "legal");
-  await setDoc(
-    docRef,
-    {
-      ...content,
-      updatedAt: Timestamp.now(),
-    },
-    { merge: true },
-  );
+// استبدال كامل لا merge: الصفحة المحذوفة يجب أن تختفي من المستند.
+export const saveLegalPages = async (pages: LegalPage[]): Promise<void> => {
+  await setDoc(storeDoc("settings", "legal"), {
+    pages,
+    updatedAt: Timestamp.now(),
+  });
 };

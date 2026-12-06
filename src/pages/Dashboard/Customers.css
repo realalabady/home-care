@@ -19,11 +19,11 @@
 
 /* Filters */
 .filters-bar {
-  background: white;
+  background: var(--paper);
   padding: 15px 20px;
   border-radius: 10px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.06);
 }
 
 .search-box {
@@ -47,10 +47,10 @@
 
 /* Table */
 .table-container {
-  background: white;
+  background: var(--paper);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.06);
 }
 
 .data-table {
@@ -87,7 +87,7 @@
   width: 36px;
   height: 36px;
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -114,12 +114,12 @@
 }
 
 .role-badge.admin {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: var(--ivory);
+  color: var(--ink);
 }
 
 .role-badge.customer {
-  background: #f0fdf4;
+  background: var(--ivory);
   color: var(--accent-green);
 }
 
@@ -143,23 +143,23 @@
 }
 
 .action-btn.promote {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: var(--ivory);
+  color: var(--ink);
 }
 
 .action-btn.promote:hover {
-  background: #1d4ed8;
-  color: white;
+  background: var(--teal);
+  color: var(--on-dark);
 }
 
 .action-btn.demote {
-  background: #fef2f2;
+  background: var(--ivory);
   color: var(--danger);
 }
 
 .action-btn.demote:hover {
   background: var(--danger);
-  color: white;
+  color: var(--on-dark);
 }
 
 .action-btn:disabled {

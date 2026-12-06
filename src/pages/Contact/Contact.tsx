@@ -94,7 +94,7 @@ const Contact: React.FC = () => {
 
             <div className="whatsapp-btn">
               <a
-                href="https://wa.me/966555954561"
+                href="https://wa.me/966506730176"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -131,8 +131,8 @@ const Contact: React.FC = () => {
                 {error && (
                   <div
                     style={{
-                      background: "#fee2e2",
-                      color: "#dc2626",
+                      background: "#D6E9EB",
+                      color: "#071B2B",
                       padding: "12px 16px",
                       borderRadius: 8,
                       marginBottom: 16,

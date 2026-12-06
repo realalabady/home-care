@@ -24,10 +24,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 15px 20px;
-  background: white;
+  background: var(--paper);
   border-radius: 10px;
   margin-bottom: 25px;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.06);
 }
 
 .filter-toggle {
@@ -45,7 +45,7 @@
 
 .filter-toggle:hover {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
   border-color: var(--primary);
 }
 
@@ -63,7 +63,7 @@
   padding: 10px 35px 10px 15px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: white;
+  background: var(--paper);
   font-family: inherit;
   cursor: pointer;
   appearance: none;
@@ -100,17 +100,17 @@
 .view-modes button.active,
 .view-modes button:hover {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
   border-color: var(--primary);
 }
 
 /* Filters Sidebar */
 .filters-sidebar {
-  background: white;
+  background: var(--paper);
   padding: 20px;
   border-radius: 10px;
   margin-bottom: 25px;
-  box-shadow: 0 2px 8px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.06);
 }
 
 .filters-sidebar h3 {
@@ -139,7 +139,7 @@
 .category-list a:hover,
 .category-list a.active {
   background: var(--primary);
-  color: white;
+  color: var(--on-dark);
 }
 
 /* Products Grid */
@@ -170,7 +170,7 @@
 .no-products {
   text-align: center;
   padding: 60px 20px;
-  background: white;
+  background: var(--paper);
   border-radius: 10px;
 }
 
