@@ -20,18 +20,17 @@ export interface BusinessInfo {
 }
 
 export const DEFAULT_BUSINESS_INFO: BusinessInfo = {
-  legalName: "ترفي",
-  legalNameEn: "Trafy",
-  crNumber: "2050163922",
-  crUnifiedNumber: "7031637155",
-  crVerifyUrl:
-    "https://qr.saudibusiness.gov.sa/viewcr?nCrNumber=yCpbA1mXQOPGGxaQyIMbsQ==",
+  legalName: "مؤسسة شاهه عواد الشمري",
+  legalNameEn: "Shahh Awad Al-Shammari Est.",
+  crNumber: "7050317648",
+  crUnifiedNumber: "7050317648",
+  crVerifyUrl: "https://cr.mc.gov.sa/",
   vatNumber: "",
   vatRate: 15,
   addressAr: "المملكة العربية السعودية",
   addressEn: "Kingdom of Saudi Arabia",
   logoUrl: "",
-  invoicePrefix: "TRF",
+  invoicePrefix: "SHH",
   invoiceNotes: "",
 };
 

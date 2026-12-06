@@ -53,7 +53,7 @@ const Invoice: React.FC<InvoiceProps> = ({ order, business, storeInfo }) => {
   const payment = paymentLabel(order.paymentMethod);
   const paid = order.paymentStatus === "paid";
 
-  const legalName = business.legalName || storeInfo.storeName || "ترفي";
+  const legalName = business.legalName || storeInfo.storeName || "شاهه";
   const words = amountToArabicWords(totals.total);
   const address = order.address;
 
@@ -294,11 +294,6 @@ const Invoice: React.FC<InvoiceProps> = ({ order, business, storeInfo }) => {
 
       {/* ==================== التحقق النظامي ==================== */}
       <footer className="invoice-verify">
-        {business.crVerifyUrl && (
-          <div className="invoice-qr">
-            <img src="/images/cr-qr.svg" alt="" width={88} height={88} />
-          </div>
-        )}
         <div className="invoice-verify-body">
           <img
             className="invoice-sbc"

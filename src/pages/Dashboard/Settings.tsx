@@ -42,9 +42,9 @@ const Settings: React.FC = () => {
   const [activeTab, setActiveTab] = useState("store");
 
   const [storeSettings, setStoreSettings] = useState({
-    storeName: "متجري",
-    storeEmail: "",
-    storePhone: "",
+    storeName: "شاهه",
+    storeEmail: "Shahh8xx@gmail.com",
+    storePhone: "0555954561",
     storeAddress: "المملكة العربية السعودية",
     currency: "SAR",
     language: "ar",

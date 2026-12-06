@@ -9,7 +9,7 @@ const NAV = [
   { to: "/products?search=صوف", label: "الصوف" },
   { to: "/products?search=قطن", label: "القطن" },
   { to: "/products?featured=true", label: "المختارة" },
-  { to: "/about", label: "عن ترفي" },
+  { to: "/about", label: "عن شاهه" },
 ];
 
 /**
@@ -27,7 +27,7 @@ const Header: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const cartCount = cart.reduce((n, item) => n + item.quantity, 0);
-  const storeName = storeInfo.storeName || "ترفي";
+  const storeName = storeInfo.storeName || "شاهه";
 
   useEffect(() => {
     setMenuOpen(false);

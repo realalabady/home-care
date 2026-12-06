@@ -7,7 +7,7 @@
     "rules": "storage.rules"
   },
   "hosting": {
-    "site": "trafy",
+    "site": "shahh",
     "public": "dist",
     "ignore": [
       "firebase.json",

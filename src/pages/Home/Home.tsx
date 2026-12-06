@@ -141,7 +141,7 @@ const Home: React.FC = () => {
           >
             {/* الشعار واسم العلامة مطبوعان داخل الصورة نفسها، فعنوان ثانٍ
                 فوقهما يزدحم بهما. يبقى العنوان للقارئ الآلي وقارئ الشاشة. */}
-            <h1 className="sr-only">ترفي · قماشٌ يعرف وقفته</h1>
+            <h1 className="sr-only">شاهه · قماشٌ يعرف وقفته</h1>
             <div className="hero-buttons">
               <Link to="/products" className="btn btn-primary btn-lg">
                 تصفّح الأقمشة

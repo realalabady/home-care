@@ -94,7 +94,7 @@ const Contact: React.FC = () => {
 
             <div className="whatsapp-btn">
               <a
-                href="https://wa.me/966556122411"
+                href="https://wa.me/966555954561"
                 target="_blank"
                 rel="noopener noreferrer"
               >

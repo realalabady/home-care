@@ -14,10 +14,10 @@ export interface StoreInfo {
 }
 
 export const DEFAULT_STORE_INFO: StoreInfo = {
-  storeName: "متجري",
-  storeEmail: "",
-  storePhone: "",
-  storeAddress: "",
+  storeName: "شاهه",
+  storeEmail: "Shahh8xx@gmail.com",
+  storePhone: "0555954561",
+  storeAddress: "المملكة العربية السعودية",
   currency: "SAR",
   language: "ar",
 };

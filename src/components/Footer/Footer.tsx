@@ -21,7 +21,7 @@ const FABRIC_LINKS = [
 
 const Footer: React.FC = () => {
   const { storeInfo, businessInfo } = useStore();
-  const storeName = storeInfo.storeName || "ترفي";
+  const storeName = storeInfo.storeName || "شاهه";
   const crNumber = businessInfo.crNumber;
   const crUnified = businessInfo.crUnifiedNumber;
   const crVerifyUrl = businessInfo.crVerifyUrl;
@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
                 <a href="https://x.com" target="_blank" rel="noreferrer">
                   إكس
                 </a>
-                <a href="https://wa.me/" target="_blank" rel="noreferrer">
+                <a href="https://wa.me/966555954561" target="_blank" rel="noreferrer">
                   واتساب
                 </a>
               </div>
@@ -71,7 +71,7 @@ const Footer: React.FC = () => {
               <h4 className="footer-title meta">المتجر</h4>
               <ul className="footer-links">
                 <li>
-                  <Link to="/about">عن ترفي</Link>
+                  <Link to="/about">عن شاهه</Link>
                 </li>
                 <li>
                   <Link to="/contact">تواصل</Link>
@@ -120,16 +120,6 @@ const Footer: React.FC = () => {
 
       <div className="footer-cr">
         <div className="container footer-cr-inner">
-          <a
-            className="footer-cr-qr"
-            href={crVerifyUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`التحقق من السجل التجاري رقم ${crNumber} لدى المركز السعودي للأعمال`}
-          >
-            <img src="/images/cr-qr.svg" alt="" width={104} height={104} />
-          </a>
-
           <div className="footer-cr-body">
             <img
               className="footer-cr-logo"
