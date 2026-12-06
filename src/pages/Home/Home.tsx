@@ -51,7 +51,7 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 const Home: React.FC = () => {
   // الأقسام المخفية من لوحة التحكم ومنتجاتها لا تظهر في الواجهة
-  const { products, categories: allCategories } = useStorefront();
+  const { products, categories: allCategories, categoriesLoaded } = useStorefront();
   // ما أخفاه المدير من الرئيسية (homeHidden) يبقى في صفحة المنتجات
   const categories = allCategories.filter((c) => !c.homeHidden);
   const homeHiddenNames = new Set(
@@ -102,7 +102,19 @@ const Home: React.FC = () => {
       {/* ٢. بلاطات الأقسام */}
       <section className="section-tight">
         <div className="container banner-grid">
-          {banners.map((b, i) => (
+          {/* قبل وصول الأقسام لا نعرف المخفي منها: ست بلاطات فارغة بنفس المقاس
+              بدل عرض بلاطات خاطئة ثم استبدالها */}
+          {!categoriesLoaded &&
+            Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="banner banner-skeleton" aria-hidden="true">
+                <span className="banner-media" />
+                <span className="banner-text">
+                  <span className="banner-title">&nbsp;</span>
+                  <span className="banner-sub">&nbsp;</span>
+                </span>
+              </div>
+            ))}
+          {categoriesLoaded && banners.map((b, i) => (
             <motion.div key={b.title} className="banner" {...rise(i)}>
               <Link to={linkFor(b.category)} className="banner-link">
                 <span className="banner-media">

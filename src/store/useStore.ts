@@ -54,6 +54,8 @@ interface StoreState {
 
   // Categories (من Firestore)
   categories: Category[];
+  /** وصلت أول لقطة من Firestore؛ قبلها لا نعرف ما أخفاه المدير */
+  categoriesLoaded: boolean;
   setCategories: (categories: Category[]) => void;
 
   // Products (من Firestore)
@@ -176,7 +178,8 @@ export const useStore = create<StoreState>()(
 
       // Categories
       categories: [],
-      setCategories: (categories) => set({ categories }),
+      categoriesLoaded: false,
+      setCategories: (categories) => set({ categories, categoriesLoaded: true }),
 
       // Products
       products: [],
@@ -229,11 +232,13 @@ export const useStore = create<StoreState>()(
 export const useStorefront = () => {
   const products = useStore((s) => s.products);
   const categories = useStore((s) => s.categories);
+  const categoriesLoaded = useStore((s) => s.categoriesLoaded);
   const hiddenIds = new Set(
     categories.filter((c) => c.hidden).map((c) => c.id),
   );
   return {
     categories: categories.filter((c) => !c.hidden),
+    categoriesLoaded,
     products: products.filter((p) => !hiddenIds.has(p.category)),
   };
 };

@@ -492,6 +492,22 @@
   color: var(--ink-soft);
 }
 
+.banner-skeleton .banner-media {
+  animation: banner-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes banner-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-skeleton .banner-media {
+    animation: none;
+  }
+}
+
 @media (max-width: 680px) {
   /* أربع بلاطات فقط على الجوال: 2×2 */
   .banner-grid {
